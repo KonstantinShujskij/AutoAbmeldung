@@ -1,5 +1,9 @@
 import { needsDisposal } from '../../../shared/validation.js';
 import { FieldCell } from './FieldCell.jsx';
+import { track } from '../analytics.js';
+
+// Fahrzeugverbleib → GTM-Event (nur für die zwei Entsorgungs-Varianten gewünscht).
+const VERBLEIB_EVENT = { verwertet: 'click_verschrottet', ausland: 'click_entsorgung_ausserhalb' };
 
 // Три варианта портала i-Kfz («Fahrzeugverbleib»).
 const OPTIONS = [
@@ -36,7 +40,10 @@ export function Verbleib({ form, set, touch, errorFor, bind }) {
               value={o.id}
               className="choice__input"
               checked={form.verbleib === o.id}
-              onChange={() => set('verbleib', o.id)}
+              onChange={() => {
+                set('verbleib', o.id);
+                if (VERBLEIB_EVENT[o.id]) track(VERBLEIB_EVENT[o.id]);
+              }}
               {...(i === 0 ? { 'data-field': 'verbleib' } : {})}
             />
             <span className="choice__dot" aria-hidden="true" />

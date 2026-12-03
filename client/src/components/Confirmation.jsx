@@ -1,6 +1,7 @@
 import { CODE_RULES } from '../../../shared/validation.js';
 import { Stamp } from './Decor.jsx';
 import { PlateView } from './Plate.jsx';
+import { track } from '../analytics.js';
 
 const dateFmt = new Intl.DateTimeFormat('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
 
@@ -25,7 +26,7 @@ export function Confirmation({ result, onReset }) {
 
       {result.checkoutUrl && (
         <div className="receipt__pay">
-          <a className="btn-pay" href={result.checkoutUrl}>
+          <a className="btn-pay" href={result.checkoutUrl} onClick={() => track('click_jetzt_bezahlen')}>
             Jetzt bezahlen{result.amount ? ` · ${result.amount.replace('.', ',')} €` : ''}
           </a>
           <p className="receipt__pay-note">
@@ -84,7 +85,14 @@ export function Confirmation({ result, onReset }) {
         </ol>
       </div>
 
-      <button type="button" className="btn-ghost" onClick={onReset}>
+      <button
+        type="button"
+        className="btn-ghost"
+        onClick={() => {
+          track('click_weiteres_fahrzeug_abmelden');
+          onReset();
+        }}
+      >
         Weiteres Fahrzeug abmelden
       </button>
     </section>

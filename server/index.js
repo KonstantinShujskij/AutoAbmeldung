@@ -175,6 +175,27 @@ app.post('/api/applications', rateLimit({ max: 12, windowMs: 10 * 60_000 }), asy
   }
 });
 
+// Zahlungsstatus für die Danke-Seite. Mollie leitet bei JEDEM Ausgang dorthin,
+// darum feuert der Client purchase_success nur, wenn hier 'paid' zurückkommt.
+// Nur lesend — den Statuswechsel der Bestellung macht der Mollie-Webhook.
+app.get('/api/orders/:id/payment', rateLimit({ max: 30, windowMs: 10 * 60_000 }), async (req, res) => {
+  const rec = getApplication(req.params.id);
+  if (!rec) return res.json({ status: 'unknown' });
+  if (PAID_LOCKED.has(rec.status)) {
+    return res.json({ status: 'paid', amount: rec.payment?.amount ?? null, currency: rec.payment?.currency ?? null });
+  }
+  if (mollieEnabled() && rec.payment?.id) {
+    try {
+      const p = await fetchPayment(rec.payment.id);
+      return res.json({ status: p.status, amount: p.amount ?? null, currency: p.currency ?? null });
+    } catch (err) {
+      console.error('[mollie] status:', err.message);
+      return res.json({ status: rec.payment?.status ?? 'unknown' });
+    }
+  }
+  return res.json({ status: rec.payment?.status ?? 'none' });
+});
+
 // Кнопки статуса в Telegram: оператор ведёт заявку по жизненному циклу.
 // Переход в «счёт отправлен» дополнительно шлёт клиенту письмо с оплатой.
 const transitionInFlight = new Set();

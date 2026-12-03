@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { Brand, Footer } from '../components/Chrome.jsx';
 import { Rosette } from '../components/Decor.jsx';
 
@@ -5,6 +6,51 @@ import { Rosette } from '../components/Decor.jsx';
 // (bezahlt, abgebrochen, fehlgeschlagen) — die Wahrheit kommt per Webhook. Darum neutral.
 
 export default function Danke() {
+  // purchase_success (GTM) nur bei tatsächlich bezahlter Bestellung feuern.
+  // Der Status wird serverseitig geprüft (Webhook kann dem Redirect hinterherhinken,
+  // daher ein paar Versuche). transaction_id erlaubt dem Tag das Entdoppeln.
+  const fired = useRef(false);
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get('id');
+    if (!id) return;
+    let cancelled = false;
+    let tries = 0;
+    let timer;
+
+    const poll = async () => {
+      tries += 1;
+      try {
+        const res = await fetch(`/api/orders/${encodeURIComponent(id)}/payment`);
+        const data = await res.json();
+        if (cancelled) return;
+        if (data.status === 'paid') {
+          if (!fired.current) {
+            fired.current = true;
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+              event: 'purchase_success',
+              transaction_id: id,
+              value: data.amount != null ? Number(data.amount) : undefined,
+              currency: data.currency || 'EUR',
+            });
+          }
+          return;
+        }
+        // Endgültig nicht bezahlt → nicht weiter pollen.
+        if (['failed', 'canceled', 'expired', 'unknown', 'none'].includes(data.status)) return;
+      } catch {
+        /* Netzwerkfehler → noch ein Versuch */
+      }
+      if (!cancelled && tries < 6) timer = setTimeout(poll, 2500); // ~15 s für offene/ausstehende Zahlungen
+    };
+    poll();
+
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, []);
+
   return (
     <div className="app app--legal">
       <header className="mbar">

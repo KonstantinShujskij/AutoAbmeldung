@@ -16,6 +16,7 @@ import { Confirmation } from './components/Confirmation.jsx';
 import { Arrow, Check, Rosette } from './components/Decor.jsx';
 import { FieldCell, VinRuler } from './components/FieldCell.jsx';
 import { AddrCombo } from './components/AddrCombo.jsx';
+import { track } from './analytics.js';
 import { DocScan } from './components/DocScan.jsx';
 import { PlateInput, PlateView } from './components/Plate.jsx';
 import { MiniBar, Progress } from './components/Progress.jsx';
@@ -520,7 +521,7 @@ export default function App() {
                   <label htmlFor="f-privacy" className="consent__text">
                     Ich habe die{' '}
                     {/* В новой вкладке, чтобы не потерять заполненную форму */}
-                    <a href={PRIVACY_PATH} target="_blank" rel="noopener">
+                    <a href={PRIVACY_PATH} target="_blank" rel="noopener" onClick={() => track('click_datenschutz')}>
                       Datenschutzhinweise
                     </a>{' '}
                     gelesen und zur Kenntnis genommen, dass meine Angaben zur Durchführung der Abmeldung verarbeitet und an
@@ -542,7 +543,12 @@ export default function App() {
                     </span>
                   )}
                 </div>
-                <button type="submit" className="btn-primary" disabled={sending}>
+                <button
+                  type="submit"
+                  className="btn-primary"
+                  disabled={sending}
+                  onClick={() => track('click_angaben_absenden')}
+                >
                   {sending ? 'Wird gesendet …' : 'Angaben absenden'}
                   <Arrow className="btn-primary__arrow" />
                 </button>

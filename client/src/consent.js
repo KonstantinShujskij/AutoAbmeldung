@@ -61,11 +61,33 @@ function loadUmami() {
   document.head.appendChild(s);
 }
 
-/** Wendet eine Einwilligung an: Umami immer (cookielos), Ads nur bei Zustimmung. */
+/** Wendet eine Einwilligung an: Umami immer (cookielos), Google nur bei Zustimmung. */
 export function applyConsent(c) {
   // Umami ist cookielos → ohne Einwilligung erlaubt. Lädt bei jedem Seitenaufruf.
   loadUmami();
-  // Google Ads / Remarketing kommt später und nur mit c.ads === true.
+  // Google (GTM/GA4/Ads) über Consent Mode v2: volle Zustimmung nur bei c.ads.
+  syncGoogleConsent(c);
+}
+
+// Spiegelt die Banner-Entscheidung für Google:
+//  - localStorage 'cookie_consent' = 'all' | 'essential' — liest der GTM-Snippet
+//    im <head> beim Seitenaufbau (vor dem ersten Google-Tag);
+//  - gtag('consent','update') — aktualisiert Consent Mode zur Laufzeit, sobald
+//    der Besucher im Banner klickt (ohne Reload).
+function syncGoogleConsent(c) {
+  try {
+    localStorage.setItem('cookie_consent', c.ads ? 'all' : 'essential');
+  } catch {
+    /* privater Modus o. Ä. */
+  }
+  if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
+  const v = c.ads ? 'granted' : 'denied';
+  window.gtag('consent', 'update', {
+    ad_storage: v,
+    ad_user_data: v,
+    ad_personalization: v,
+    analytics_storage: v,
+  });
 }
 
 // Beim Laden anwenden, was schon entschieden wurde (Umami startet so sofort).
