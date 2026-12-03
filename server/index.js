@@ -3,11 +3,18 @@ import compression from 'compression';
 import { randomBytes, timingSafeEqual } from 'node:crypto';
 import { createApplication, getApplication, updateApplication } from './store.js';
 import { canTransition } from './notify/statuses.js';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateApplication } from '../shared/validation.js';
-import { PRIVACY_VERSION } from '../shared/legal.js';
+import {
+  PRIVACY_VERSION,
+  PRIVACY_PATH,
+  IMPRESSUM_PATH,
+  RATGEBER_PATH,
+  KOSTEN_PATH,
+  FAQ_PATH,
+} from '../shared/legal.js';
 import { recognizeDocument } from './ocr/recognize.js';
 import { warmUpOcr } from './ocr/zb2.js';
 import { keepScan, takeScan } from './scans.js';
@@ -23,6 +30,89 @@ const PORT = Number(process.env.API_PORT) || 3001;
 // NOINDEX=1 просит поисковики не индексировать. На боевом домене обе не задаются.
 const SITE_AUTH = process.env.SITE_AUTH || '';
 const NOINDEX = process.env.NOINDEX === '1';
+
+// Боевой адрес для canonical / sitemap / OpenGraph (без завершающего слэша).
+const SITE_URL = (process.env.PUBLIC_URL || '').replace(/\/+$/, '');
+
+// Мета по маршрутам. Сервер подставляет их в index.html при отдаче, чтобы
+// краулеры и соц-сети видели правильные title/description даже без исполнения JS
+// (приложение — SPA). noindex:true закрывает страницу от индексации.
+const DEFAULT_DESC =
+  'Fahrzeug online abmelden – ohne Termin und ohne Wartezimmer. In wenigen Minuten beauftragt: Wir übernehmen die Außerbetriebsetzung bei der Zulassungsbehörde.';
+const SEO_ROUTES = {
+  '/': { title: 'AutoAbmeldung · Fahrzeug online abmelden', desc: DEFAULT_DESC, priority: '1.0', changefreq: 'weekly' },
+  [RATGEBER_PATH]: {
+    title: 'Auto online abmelden – Anleitung · AutoAbmeldung',
+    desc: 'Auto online abmelden: Schritt-für-Schritt-Anleitung, welche Unterlagen Sie brauchen und wie die Außerbetriebsetzung abläuft.',
+    priority: '0.8',
+    changefreq: 'monthly',
+  },
+  [KOSTEN_PATH]: {
+    title: 'Was kostet die Online-Abmeldung? · AutoAbmeldung',
+    desc: 'Was kostet die Online-Abmeldung Ihres Fahrzeugs? Transparenter Festpreis und welche Behördengebühren zusätzlich anfallen.',
+    priority: '0.8',
+    changefreq: 'monthly',
+  },
+  [FAQ_PATH]: {
+    title: 'Häufige Fragen zur Auto-Abmeldung · AutoAbmeldung',
+    desc: 'Häufige Fragen zur Auto-Abmeldung: Ablauf, benötigte Unterlagen, Dauer und Kosten der Online-Außerbetriebsetzung.',
+    priority: '0.6',
+    changefreq: 'monthly',
+  },
+  [IMPRESSUM_PATH]: {
+    title: 'Impressum · AutoAbmeldung',
+    desc: 'Impressum und Anbieterangaben von AutoAbmeldung.',
+    priority: '0.3',
+    changefreq: 'yearly',
+  },
+  [PRIVACY_PATH]: {
+    title: 'Datenschutzhinweise · AutoAbmeldung',
+    desc: 'Datenschutzhinweise nach Art. 13 DSGVO zur Online-Abmeldung über AutoAbmeldung.',
+    priority: '0.3',
+    changefreq: 'yearly',
+  },
+  '/danke': { title: 'Vielen Dank · AutoAbmeldung', desc: 'Vielen Dank für Ihren Auftrag.', noindex: true },
+};
+
+const htmlEscape = (s) =>
+  String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+// Подставляет per-page title/description/canonical/OpenGraph/robots в готовый index.html.
+function renderIndexHtml(indexHtml, reqPath, base) {
+  const clean = reqPath.replace(/\/+$/, '') || '/';
+  const seo = SEO_ROUTES[clean];
+  const title = seo?.title || SEO_ROUTES['/'].title;
+  const desc = seo?.desc || DEFAULT_DESC;
+  // Неизвестные пути SPA отдаёт на тот же index.html — закрываем их от индексации.
+  const noindex = seo ? Boolean(seo.noindex) : true;
+  const canonical = base ? base + (clean === '/' ? '/' : clean) : '';
+  const ogImage = (base || '') + '/brand/avatar-512.png';
+
+  const tags = [];
+  if (canonical) tags.push(`<link rel="canonical" href="${htmlEscape(canonical)}" />`);
+  tags.push(
+    noindex
+      ? '<meta name="robots" content="noindex, nofollow" />'
+      : '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />',
+  );
+  tags.push('<meta property="og:type" content="website" />');
+  tags.push('<meta property="og:site_name" content="AutoAbmeldung" />');
+  tags.push('<meta property="og:locale" content="de_DE" />');
+  tags.push(`<meta property="og:title" content="${htmlEscape(title)}" />`);
+  tags.push(`<meta property="og:description" content="${htmlEscape(desc)}" />`);
+  if (canonical) tags.push(`<meta property="og:url" content="${htmlEscape(canonical)}" />`);
+  tags.push(`<meta property="og:image" content="${htmlEscape(ogImage)}" />`);
+  tags.push('<meta name="twitter:card" content="summary" />');
+  tags.push(`<meta name="twitter:title" content="${htmlEscape(title)}" />`);
+  tags.push(`<meta name="twitter:description" content="${htmlEscape(desc)}" />`);
+  tags.push(`<meta name="twitter:image" content="${htmlEscape(ogImage)}" />`);
+  const block = tags.map((t) => '    ' + t).join('\n') + '\n  ';
+
+  return indexHtml
+    .replace(/<title>[\s\S]*?<\/title>/, `<title>${htmlEscape(title)}</title>`)
+    .replace(/<meta\s+name="description"[^>]*>/, `<meta name="description" content="${htmlEscape(desc)}" />`)
+    .replace('</head>', block + '</head>');
+}
 
 // Номер заявки без похожих символов (0/O, 1/I/L), чтобы его можно было продиктовать.
 const ID_ALPHABET = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
@@ -88,12 +178,44 @@ app.post('/api/mollie/webhook', express.urlencoded({ extended: false, limit: '16
   }
 });
 
+// Тестовый стенд (NOINDEX=1): просим поисковики ничего не индексировать.
 if (NOINDEX) {
   app.use((req, res, next) => {
     res.set('X-Robots-Tag', 'noindex, nofollow');
     next();
   });
-  app.get('/robots.txt', (req, res) => res.type('text/plain').send('User-agent: *\nDisallow: /\n'));
+}
+
+app.get('/robots.txt', (req, res) => {
+  if (NOINDEX) {
+    return res.type('text/plain').send('User-agent: *\nDisallow: /\n');
+  }
+  const base = SITE_URL || `${req.protocol}://${req.get('host')}`;
+  res
+    .type('text/plain')
+    .send(['User-agent: *', 'Allow: /', 'Disallow: /api/', 'Disallow: /danke', '', `Sitemap: ${base}/sitemap.xml`, ''].join('\n'));
+});
+
+if (!NOINDEX) {
+  app.get('/sitemap.xml', (req, res) => {
+    const base = SITE_URL || `${req.protocol}://${req.get('host')}`;
+    const urls = Object.entries(SEO_ROUTES)
+      .filter(([, v]) => !v.noindex)
+      .map(([p, v]) => {
+        const loc = base + (p === '/' ? '/' : p);
+        return (
+          '  <url>\n' +
+          `    <loc>${htmlEscape(loc)}</loc>\n` +
+          (v.changefreq ? `    <changefreq>${v.changefreq}</changefreq>\n` : '') +
+          (v.priority ? `    <priority>${v.priority}</priority>\n` : '') +
+          '  </url>'
+        );
+      })
+      .join('\n');
+    res
+      .type('application/xml')
+      .send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
+  });
 }
 
 if (SITE_AUTH) app.use(basicAuth(SITE_AUTH));
@@ -255,10 +377,15 @@ async function notifyNewApplication(record, scanId) {
 
 // Продакшен: отдаём собранный фронтенд.
 if (existsSync(DIST_DIR)) {
-  app.use(express.static(DIST_DIR));
+  const indexPath = path.join(DIST_DIR, 'index.html');
+  const indexHtml = existsSync(indexPath) ? readFileSync(indexPath, 'utf8') : '';
+  // index:false — чтобы запрос "/" тоже прошёл через подстановку мета, а не отдавался статикой напрямую.
+  app.use(express.static(DIST_DIR, { index: false }));
   app.use((req, res, next) => {
     if (req.method !== 'GET' || req.path.startsWith('/api')) return next();
-    res.sendFile(path.join(DIST_DIR, 'index.html'));
+    if (!indexHtml) return res.sendFile(indexPath);
+    const base = SITE_URL || `${req.protocol}://${req.get('host')}`;
+    res.type('html').send(renderIndexHtml(indexHtml, req.path, base));
   });
 }
 

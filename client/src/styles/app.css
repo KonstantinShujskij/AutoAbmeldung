@@ -1934,39 +1934,48 @@
    Unten fixiert, über dem Inhalt. Nicht modal: blockiert die Seite nicht. */
 .cookie {
   position: fixed;
+  inset: 0;
   z-index: 60;
-  left: 0;
-  right: 0;
-  bottom: 0;
   display: flex;
+  align-items: flex-end;
   justify-content: center;
-  padding: 14px clamp(12px, 4vw, 28px) calc(14px + env(safe-area-inset-bottom));
-  pointer-events: none;
-  animation: rise 0.4s var(--ease) both;
+  /* Leicht abdunkelnder „Vorhang“, der Klicks abfängt: stört ein wenig,
+     bis eine der beiden Schaltflächen gewählt wurde. */
+  background: rgba(24, 20, 14, 0.3);
+  pointer-events: auto;
+  animation: cookie-veil 0.3s var(--ease) both;
+}
+@keyframes cookie-veil {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 .cookie__card {
   pointer-events: auto;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px 22px;
-  width: min(880px, 100%);
-  padding: 16px 18px;
+  gap: 16px 28px;
+  width: 100%;
+  padding: clamp(20px, 3.5vw, 32px) clamp(16px, 5vw, 56px)
+    calc(clamp(20px, 3.5vw, 32px) + env(safe-area-inset-bottom));
   background: var(--paper-hi);
   border: 1px solid var(--line-2);
-  border-radius: var(--radius);
+  border-bottom: none;
+  border-radius: var(--radius) var(--radius) 0 0;
   box-shadow: var(--shadow-sheet);
+  animation: rise 0.4s var(--ease) both;
 }
-.cookie__body { flex: 1 1 320px; }
+.cookie__body { flex: 1 1 360px; }
 .cookie__title {
-  margin: 0 0 4px;
-  font: 600 16px/1.2 var(--f-display);
+  margin: 0 0 6px;
+  font: 600 20px/1.25 var(--f-display);
   color: var(--ink);
 }
 .cookie__text {
   margin: 0;
-  font-size: 13.5px;
-  line-height: 1.5;
+  max-width: 72ch;
+  font-size: 15px;
+  line-height: 1.55;
   color: var(--ink-2);
 }
 .cookie__text a {
@@ -1976,15 +1985,15 @@
 .cookie__text a:hover { color: var(--green); }
 .cookie__actions {
   display: flex;
-  gap: 10px;
+  gap: 12px;
   flex: 0 0 auto;
   margin-left: auto;
 }
 .cookie__btn {
   cursor: pointer;
-  border-radius: 8px;
-  padding: 10px 18px;
-  font-size: 14px;
+  border-radius: 9px;
+  padding: 13px 26px;
+  font-size: 15px;
   font-weight: 600;
   border: 1px solid transparent;
   transition: background 0.15s, border-color 0.15s, color 0.15s;
@@ -2001,7 +2010,7 @@
 }
 .cookie__btn--primary:hover { background: var(--green-2); }
 
-@media (max-width: 560px) {
+@media (max-width: 640px) {
   .cookie__actions { width: 100%; margin-left: 0; }
   .cookie__btn { flex: 1 1 0; }
 }
