@@ -30,9 +30,9 @@ export default function CookieBanner() {
         <div className="cookie__body">
           <h2 id="cookie-title" className="cookie__title">Cookies &amp; Statistik</h2>
           <p className="cookie__text">
-            Wir nutzen eine anonyme, cookielose Reichweitenmessung, um den Dienst zu
-            verbessern. Für Marketing (z.&nbsp;B. Google Ads) setzen wir Cookies nur mit
-            Ihrer Einwilligung. Mehr dazu in den{' '}
+            Wir nutzen eine anonyme, cookielose Reichweitenmessung (Umami) – dafür ist keine
+            Einwilligung nötig. Für Statistik und Werbung mit Google-Diensten (Google Analytics,
+            Google Ads) setzen wir Cookies nur mit Ihrer Einwilligung. Mehr dazu in den{' '}
             <a href={PRIVACY_PATH}>Datenschutzhinweisen</a>.
           </p>
         </div>

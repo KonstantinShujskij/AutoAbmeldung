@@ -1,7 +1,7 @@
 // Версия Datenschutzhinweise. При изменении текста страницы — поднять версию:
 // сервер сохраняет, какую именно версию клиент подтвердил.
-export const PRIVACY_VERSION = '2026-11-16';
-export const PRIVACY_STAND = 'November 2026';
+export const PRIVACY_VERSION = '2026-12-03';
+export const PRIVACY_STAND = 'Dezember 2026';
 export const PRIVACY_PATH = '/datenschutz';
 
 export const IMPRESSUM_PATH = '/impressum';

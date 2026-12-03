@@ -97,6 +97,11 @@ export default function Privacy() {
             notwendige Daten – IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, übertragene Datenmenge, Browser und
             Betriebssystem.
           </li>
+          <li>
+            <strong>Nutzungsdaten bei Einwilligung:</strong> Nur wenn Sie den Google-Diensten im Cookie-Banner
+            zustimmen – Informationen zu Ihrer Nutzung der Website (aufgerufene Seiten, Klicks, ungefährer Standort aus
+            der IP-Adresse, Geräte- und Browserdaten) sowie von Google gesetzte Cookie- und Werbe-Kennungen.
+          </li>
         </ul>
       </Section>
 
@@ -126,6 +131,13 @@ export default function Privacy() {
             <dd>Art. 6 Abs. 1 lit. f DSGVO – berechtigtes Interesse an datensparsamer Statistik</dd>
           </div>
           <div>
+            <dt>
+              Reichweiten- und Werbemessung mit Google-Diensten (Google Analytics, Google Ads) – nur bei Ihrer
+              Einwilligung im Cookie-Banner
+            </dt>
+            <dd>Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG – Einwilligung, jederzeit widerruflich</dd>
+          </div>
+          <div>
             <dt>Nachweis, dass Sie diese Hinweise erhalten haben</dt>
             <dd>Art. 6 Abs. 1 lit. f DSGVO – berechtigtes Interesse an der Nachweisbarkeit</dd>
           </div>
@@ -148,10 +160,12 @@ export default function Privacy() {
             verlangt.
           </li>
           <li>
-            <strong>Zahlungsdienstleister:</strong> Für die Zahlung unseres Servicepreises setzen wir einen
-            Zahlungsdienstleister ein; Name und Sitz nennen wir hier, sobald die Online-Zahlung freigeschaltet ist.
-            Karten- und Kontodaten verarbeitet allein der Zahlungsdienstleister. Die Gebühr der Behörde zahlen wir
-            über deren Bezahlverfahren.
+            <strong>Zahlungsdienstleister Mollie:</strong> Für die Zahlung unseres Servicepreises nutzen wir Mollie
+            B.V., Keizersgracht 126, 1015 CW Amsterdam, Niederlande. Wenn Sie „Jetzt bezahlen“ wählen, werden Sie auf
+            die Bezahlseite von Mollie geleitet; Ihre Zahlungs-, Karten- und Kontodaten geben Sie dort direkt bei
+            Mollie ein, sie werden allein von Mollie verarbeitet. Wir erhalten nur den Zahlungsstatus und eine
+            Transaktionsreferenz. Die Gebühr der Behörde zahlen wir über deren Bezahlverfahren. Rechtsgrundlage ist
+            Art. 6 Abs. 1 lit. b DSGVO.
           </li>
           <li>
             <strong>Technische Dienstleister</strong> als Auftragsverarbeiter nach Art. 28 DSGVO, an unsere Weisungen
@@ -173,10 +187,21 @@ export default function Privacy() {
             erforderlich ist (Art. 49 Abs. 1 lit. b DSGVO).
           </li>
           <li>
+            <strong>Google</strong> (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland;
+            Verarbeitung auch durch Google LLC, USA) – nur mit Ihrer Einwilligung: Über den Google Tag Manager binden
+            wir Google Analytics 4 und Google Ads für Reichweiten-, Statistik- und Werbemessung ein. Ohne Einwilligung
+            werden keine Cookies gesetzt; es werden nur cookielose, aggregierte Signale übertragen (Consent Mode).
+            Erst mit Ihrer Einwilligung setzen diese Dienste Cookies und übermitteln Nutzungsdaten an Google.
+            Einzelheiten unter „Cookies und Tracking“.
+          </li>
+          <li>
             <strong>Behörden</strong>, soweit wir gesetzlich dazu verpflichtet sind, etwa Finanzbehörden.
           </li>
         </ul>
-        <p>Wir verkaufen keine Daten und geben sie nicht zu Werbezwecken weiter.</p>
+        <p>
+          Wir verkaufen Ihre Daten nicht. Zu Werbezwecken geben wir Daten nur weiter, wenn Sie in die Google-Dienste
+          eingewilligt haben.
+        </p>
       </Section>
 
       <Section id="drittland">
@@ -193,6 +218,13 @@ export default function Privacy() {
         <p>
           <strong>Ausnahme interne Benachrichtigung:</strong> Die Übermittlung an unser Team über Telegram (VAE)
           stützt sich auf Art. 49 Abs. 1 lit. b DSGVO (Erforderlichkeit für die Durchführung Ihres Auftrags).
+        </p>
+        <p>
+          <strong>Ausnahme Google (nur bei Einwilligung):</strong> Wenn Sie in die Google-Dienste einwilligen, können
+          Ihre Daten auch durch Google LLC in den USA verarbeitet werden. Grundlage ist der Angemessenheitsbeschluss
+          der EU-Kommission zum EU-US Data Privacy Framework (Art. 45 DSGVO), unter dem Google zertifiziert ist,
+          ergänzend die EU-Standardvertragsklauseln (Art. 46 DSGVO) sowie Ihre Einwilligung (Art. 49 Abs. 1 lit. a
+          DSGVO). Die Zahlung über Mollie wird innerhalb der EU (Niederlande) verarbeitet.
         </p>
       </Section>
 
@@ -221,6 +253,11 @@ export default function Privacy() {
             <strong>Zugriffsdaten</strong> werden nach 7 Tagen gelöscht, sofern sie nicht zur Aufklärung
             eines Sicherheitsvorfalls benötigt werden.
           </li>
+          <li>
+            <strong>Google-Cookies und -Nutzungsdaten</strong> (nur bei Einwilligung) speichert Google nach eigenen
+            Fristen; die Cookies haben je nach Zweck Laufzeiten von der Sitzung bis zu 24 Monaten. Sie können die
+            Einwilligung jederzeit über „Cookie-Einstellungen“ widerrufen und die Cookies in Ihrem Browser löschen.
+          </li>
         </ul>
       </Section>
 
@@ -239,10 +276,16 @@ export default function Privacy() {
           an einer datensparsamen Statistik (Art. 6 Abs. 1 lit. f DSGVO).
         </p>
         <p>
-          <strong>Marketing.</strong> Werbe- oder Remarketing-Dienste (etwa Google Ads) setzen wir nur ein, wenn Sie
-          im Cookie-Banner ausdrücklich zustimmen (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Ohne Ihre
-          Einwilligung werden sie nicht geladen. Ihre Einwilligung können Sie jederzeit über „Cookie-Einstellungen“ im
-          Seitenfuß ändern oder widerrufen.
+          <strong>Google-Dienste (nur mit Einwilligung).</strong> Für Statistik- und Werbemessung binden wir über den
+          Google Tag Manager die Dienste Google Analytics 4 und Google Ads ein (Anbieter: Google Ireland Limited,
+          Dublin). Wir nutzen den Google Consent Mode v2: Standardmäßig ist die Einwilligung verweigert – ohne Ihre
+          Zustimmung werden keine Cookies gesetzt und keine Kennungen gespeichert, Google erhält höchstens cookielose,
+          aggregierte Signale. Erst wenn Sie im Cookie-Banner „Alle akzeptieren“ wählen, setzen diese Dienste Cookies
+          (z.&nbsp;B. _ga, _ga_… sowie Cookies von Google Ads), erfassen Ihre Nutzung der Website und erstellen daraus
+          Statistiken sowie Werbe- und Conversion-Messungen; dabei können Daten an Google übermittelt und auch in den
+          USA verarbeitet werden (siehe Drittländer). Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a
+          DSGVO, § 25 Abs. 1 TDDDG). Sie können Ihre Einwilligung jederzeit über „Cookie-Einstellungen“ im Seitenfuß
+          widerrufen; die bis zum Widerruf erfolgte Verarbeitung bleibt rechtmäßig.
         </p>
         <p>
           Schriftarten und alle übrigen Inhalte laden wir von unserem eigenen Server – es entsteht keine Verbindung zu

@@ -7,7 +7,8 @@
 
 const KEY = 'aa_consent';
 // Version hochzählen, wenn sich die Kategorien/der Text ändern → Banner erscheint erneut.
-export const CONSENT_VERSION = 1;
+// v2 (2026-12-03): Google (GTM/GA4/Ads) hinzugekommen — frische Einwilligung einholen.
+export const CONSENT_VERSION = 2;
 
 /** @returns {{necessary:true, analytics:boolean, ads:boolean, at:string, v:number}|null} */
 export function getConsent() {
