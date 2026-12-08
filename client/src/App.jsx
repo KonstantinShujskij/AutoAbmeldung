@@ -13,7 +13,7 @@ import { Brand, Footer } from './components/Chrome.jsx';
 import { CodeCard } from './components/CodeCard.jsx';
 import { Verbleib } from './components/Verbleib.jsx';
 import { Confirmation } from './components/Confirmation.jsx';
-import { Arrow, Check, Rosette } from './components/Decor.jsx';
+import { Arrow, Check } from './components/Decor.jsx';
 import { FieldCell, VinRuler } from './components/FieldCell.jsx';
 import { AddrCombo } from './components/AddrCombo.jsx';
 import { track } from './analytics.js';
@@ -243,18 +243,14 @@ export default function App() {
         {/* На десктопе колонка закреплена целиком, логотип в ней не двигается */}
         <aside className="aside">
           <Brand className="brand--aside" />
-          <div className="hero">
-            <Rosette className="hero__rosette" />
+          <div className="hero hero--compact">
             <p className="kicker">Online-Abmeldung</p>
             <h1>
-              Ihr Auto
+              Ihre
               <br />
-              <em>abmelden.</em>
+              <em>Angaben.</em>
             </h1>
-            <p className="lede">
-              Vier Abschnitte, rund drei Minuten. Legen Sie beide Zulassungsbescheinigungen bereit und werfen Sie einen
-              Blick auf die Kennzeichen.
-            </p>
+            <p className="lede">Alles aus Ihren Fahrzeugpapieren. Wir prüfen die Daten, bevor etwas an die Behörde geht.</p>
           </div>
 
           {!result && <Progress items={sections} onJump={jumpTo} />}
@@ -549,7 +545,7 @@ export default function App() {
                   disabled={sending}
                   onClick={() => track('click_angaben_absenden')}
                 >
-                  {sending ? 'Wird gesendet …' : 'Angaben absenden'}
+                  {sending ? 'Wird geprüft …' : 'Daten prüfen'}
                   <Arrow className="btn-primary__arrow" />
                 </button>
               </div>

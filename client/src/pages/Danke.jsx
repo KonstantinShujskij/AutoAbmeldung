@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { ABMELDEN_PATH } from '../../../shared/legal.js';
 import { Brand, Footer } from '../components/Chrome.jsx';
 import { Rosette } from '../components/Decor.jsx';
 
@@ -56,7 +57,7 @@ export default function Danke() {
       <header className="mbar">
         <div className="mbar__inner">
           <Brand />
-          <a className="backlink" href="/">← Zum Formular</a>
+          <a className="backlink" href={ABMELDEN_PATH}>← Zum Formular</a>
         </div>
       </header>
 

@@ -1,20 +1,20 @@
 :root {
-  /* Бумага и чернила — палитра «амтлих», но живая */
-  --paper: #f2eee3;
-  --paper-hi: #fbf9f3;
-  --paper-lo: #e6dfcc;
-  --ink: #142019;
-  --ink-2: #3d4b43;
-  --ink-3: #6c786f;
-  --line: rgba(20, 32, 25, 0.12);
-  --line-2: rgba(20, 32, 25, 0.24);
+  /* Бумага и чернила — чистый белый фон, графитово-синие чернила */
+  --paper: #ffffff;
+  --paper-hi: #f4f7fd;
+  --paper-lo: #e7eefb;
+  --ink: #12192b;
+  --ink-2: #3a455c;
+  --ink-3: #697387;
+  --line: rgba(18, 25, 43, 0.12);
+  --line-2: rgba(18, 25, 43, 0.22);
 
-  /* Зелень Zulassungsbescheinigung */
-  --green: #1d6a47;
-  --green-2: #2c8a5a;
-  --green-ink: #0f4a30;
-  --green-wash: #dfece2;
-  --green-deep: #0f2a1e;
+  /* Синий бренд (вместо прежней зелени) */
+  --brand: #1f54d6;
+  --brand-2: #3b74e8;
+  --brand-ink: #1a3f9e;
+  --brand-wash: #e7eefc;
+  --brand-deep: #0f2452;
 
   /* Акценты с номеров и печатей */
   --eu: #0b3d91;
@@ -58,7 +58,7 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Гильош-муар в правом верхнем углу */
+/* Лёгкий синий градиент-подсветка в правом верхнем углу */
 body::before {
   content: '';
   position: fixed;
@@ -66,22 +66,8 @@ body::before {
   z-index: 0;
   pointer-events: none;
   background:
-    repeating-radial-gradient(circle at 104% -6%, transparent 0 11px, rgba(29, 106, 71, 0.075) 11px 12px),
-    repeating-radial-gradient(circle at 92% -18%, transparent 0 11px, rgba(29, 106, 71, 0.06) 11px 12px);
-  -webkit-mask-image: radial-gradient(110% 70% at 100% 0%, #000 0%, transparent 62%);
-  mask-image: radial-gradient(110% 70% at 100% 0%, #000 0%, transparent 62%);
-}
-
-/* Бумажное зерно */
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.07;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    radial-gradient(90% 60% at 100% 0%, rgba(31, 84, 214, 0.06) 0%, transparent 60%),
+    radial-gradient(70% 50% at 0% 100%, rgba(31, 84, 214, 0.04) 0%, transparent 60%);
 }
 
 button,
@@ -91,12 +77,12 @@ input {
 }
 
 ::selection {
-  background: var(--green-wash);
-  color: var(--green-ink);
+  background: var(--brand-wash);
+  color: var(--brand-ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--green);
+  outline: 2px solid var(--brand);
   outline-offset: 2px;
 }
 

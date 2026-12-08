@@ -1,3 +1,4 @@
+import { ABMELDEN_PATH } from '../../../shared/legal.js';
 import { Brand, Footer } from './Chrome.jsx';
 import { Rosette } from './Decor.jsx';
 
@@ -31,7 +32,7 @@ export function LegalLayout({ kicker, title, emphasis, toc, meta, docTitle, docS
       <header className="mbar">
         <div className="mbar__inner">
           <Brand />
-          <a className="backlink" href="/">
+          <a className="backlink" href={ABMELDEN_PATH}>
             ← Zum Formular
           </a>
         </div>
@@ -61,7 +62,7 @@ export function LegalLayout({ kicker, title, emphasis, toc, meta, docTitle, docS
               ))}
             </ol>
           </nav>
-          <a className="backlink backlink--aside" href="/">
+          <a className="backlink backlink--aside" href={ABMELDEN_PATH}>
             ← Zurück zum Formular
           </a>
         </aside>

@@ -11,6 +11,7 @@ import {
   PRIVACY_VERSION,
   PRIVACY_PATH,
   IMPRESSUM_PATH,
+  ABMELDEN_PATH,
   RATGEBER_PATH,
   KOSTEN_PATH,
   FAQ_PATH,
@@ -40,7 +41,18 @@ const SITE_URL = (process.env.PUBLIC_URL || '').replace(/\/+$/, '');
 const DEFAULT_DESC =
   'Fahrzeug online abmelden – ohne Termin und ohne Wartezimmer. In wenigen Minuten beauftragt: Wir übernehmen die Außerbetriebsetzung bei der Zulassungsbehörde.';
 const SEO_ROUTES = {
-  '/': { title: 'AutoAbmeldung · Fahrzeug online abmelden', desc: DEFAULT_DESC, priority: '1.0', changefreq: 'weekly' },
+  '/': {
+    title: 'Auto online abmelden in 5 Minuten · AutoAbmeldung',
+    desc: DEFAULT_DESC,
+    priority: '1.0',
+    changefreq: 'weekly',
+  },
+  [ABMELDEN_PATH]: {
+    title: 'Fahrzeug abmelden – Ihre Angaben · AutoAbmeldung',
+    desc: 'Fahrzeug online abmelden: Halter, FIN und Kennzeichen eingeben, Sicherheitscodes erfassen – wir übernehmen die Außerbetriebsetzung bei der Zulassungsbehörde.',
+    priority: '0.9',
+    changefreq: 'weekly',
+  },
   [RATGEBER_PATH]: {
     title: 'Auto online abmelden – Anleitung · AutoAbmeldung',
     desc: 'Auto online abmelden: Schritt-für-Schritt-Anleitung, welche Unterlagen Sie brauchen und wie die Außerbetriebsetzung abläuft.',

@@ -6,6 +6,9 @@ export const PRIVACY_PATH = '/datenschutz';
 
 export const IMPRESSUM_PATH = '/impressum';
 
+// Страница с формой (заявка на абмельдунг). Главная «/» — лендинг.
+export const ABMELDEN_PATH = '/abmelden';
+
 // Информационные (SEO) страницы — отдельно от формы, чтобы её не загромождать.
 export const RATGEBER_PATH = '/auto-online-abmelden';
 export const KOSTEN_PATH = '/kosten';

@@ -10,7 +10,7 @@
   text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
-  color: var(--green);
+  color: var(--brand);
 }
 
 .backlink:hover {
@@ -54,7 +54,7 @@
 }
 
 .toc a:hover {
-  color: var(--green);
+  color: var(--brand);
 }
 
 /* Документ */
@@ -82,8 +82,8 @@
   padding: 28px 34px 22px;
   border-bottom: 1px dashed var(--line-2);
   background:
-    repeating-radial-gradient(ellipse at 0% 140%, transparent 0 8px, rgba(29, 106, 71, 0.055) 8px 9px),
-    repeating-radial-gradient(ellipse at 100% 160%, transparent 0 8px, rgba(29, 106, 71, 0.045) 8px 9px);
+    repeating-radial-gradient(ellipse at 0% 140%, transparent 0 8px, rgba(31, 84, 214, 0.055) 8px 9px),
+    repeating-radial-gradient(ellipse at 100% 160%, transparent 0 8px, rgba(31, 84, 214, 0.045) 8px 9px);
 }
 
 .doc__head h2 {
@@ -134,7 +134,7 @@
   font-size: 22px;
   font-style: italic;
   font-weight: 300;
-  color: var(--green);
+  color: var(--brand);
 }
 
 .doc__sec p,
@@ -166,21 +166,21 @@
 }
 
 .doc__list li::marker {
-  color: var(--green-2);
+  color: var(--brand-2);
 }
 
 .doc__address {
   margin: 0 0 14px;
   padding: 14px 18px;
-  border-left: 3px solid var(--green);
+  border-left: 3px solid var(--brand);
   border-radius: 0 6px 6px 0;
-  background: rgba(223, 236, 226, 0.5);
+  background: rgba(231, 238, 252, 0.6);
   font-style: normal;
   line-height: 1.8;
 }
 
 .doc__sec a {
-  color: var(--green);
+  color: var(--brand);
   text-underline-offset: 3px;
 }
 
@@ -240,16 +240,16 @@
   margin: 0;
   padding: 7px 10px;
   border-radius: 6px;
-  background: var(--green-wash);
+  background: var(--brand-wash);
   font: 500 12.5px/1.45 var(--f-mono);
-  color: var(--green-ink);
+  color: var(--brand-ink);
 }
 
 .doc__notice {
   padding: 13px 16px;
-  border: 1px solid rgba(29, 106, 71, 0.25);
+  border: 1px solid rgba(31, 84, 214, 0.25);
   border-radius: 8px;
-  background: rgba(223, 236, 226, 0.45);
+  background: rgba(231, 238, 252, 0.55);
 }
 
 /* Art. 21 требует выделять право на возражение отдельно от остального текста */

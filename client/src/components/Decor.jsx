@@ -41,13 +41,25 @@ export function Rosette({ className }) {
   );
 }
 
-/** Знак бренда: печать. */
+/** Знак бренда: значок в цветах немецкого флага (чёрный / красный / золотой). */
 export function BrandMark({ className }) {
   return (
     <svg className={className} viewBox="0 0 40 40" aria-hidden="true">
-      <circle cx="20" cy="20" r="19" fill="var(--green)" />
-      <circle cx="20" cy="20" r="15" fill="none" stroke="var(--paper)" strokeWidth="1" strokeDasharray="1.6 1.6" />
-      <path d="M12.5 25.5 L20 11 L27.5 25.5 M15.6 20.5 H24.4" fill="none" stroke="var(--paper)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+      <defs>
+        <clipPath id="bm-clip">
+          <rect x="3" y="3" width="34" height="34" rx="9" />
+        </clipPath>
+      </defs>
+      <g clipPath="url(#bm-clip)">
+        <rect x="3" y="3" width="34" height="34" fill="#15171c" />
+        <rect x="3" y="15.3" width="34" height="11.4" fill="#da2429" />
+        <rect x="3" y="26.7" width="34" height="10.3" fill="#ffcb05" />
+        {/* «A» поверх — читается как знак сервиса */}
+        <path d="M20 9 L27.5 31 M20 9 L12.5 31 M15.1 24.6 H24.9"
+          fill="none" stroke="#ffffff" strokeWidth="2.4"
+          strokeLinecap="round" strokeLinejoin="round" opacity="0.96" />
+      </g>
+      <rect x="3" y="3" width="34" height="34" rx="9" fill="none" stroke="rgba(18,25,43,0.16)" strokeWidth="1" />
     </svg>
   );
 }
