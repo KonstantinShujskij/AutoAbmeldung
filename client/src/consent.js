@@ -1,14 +1,16 @@
 // Einwilligungs-Status (Cookie-Banner).
 //
-// Umami läuft cookielos und ohne Personenprofil – dafür ist nach § 25 TDDDG
-// keine Einwilligung nötig, es lädt also immer. Der Banner verwaltet die
-// Einwilligung für Marketing (künftig Google Ads): die wird hier gespeichert
-// und von einem späteren Ads-Tag vor dem Laden geprüft.
+// Grundsatz: Ohne Einwilligung wird KEINE Reichweiten- oder Werbemessung geladen –
+// weder Umami noch der Google Tag Manager. Der Banner erhebt zwei Kategorien:
+//  - analytics: cookielose Reichweitenmessung (Umami) + Google Analytics,
+//  - ads: Google Ads / Werbemessung.
+// Erst nach Zustimmung werden die jeweils freigegebenen Dienste nachgeladen.
 
 const KEY = 'aa_consent';
 // Version hochzählen, wenn sich die Kategorien/der Text ändern → Banner erscheint erneut.
 // v2 (2026-12-03): Google (GTM/GA4/Ads) hinzugekommen — frische Einwilligung einholen.
-export const CONSENT_VERSION = 2;
+// v3 (2026-12-11): Auch Umami lädt jetzt nur mit Einwilligung; „Nur notwendige“ lädt nichts.
+export const CONSENT_VERSION = 3;
 
 /** @returns {{necessary:true, analytics:boolean, ads:boolean, at:string, v:number}|null} */
 export function getConsent() {
@@ -45,10 +47,12 @@ export function resetConsent() {
 }
 
 // ─── Tags laden ──────────────────────────────────────────────────────────────
-// Erst gesetzt, wenn die Statistik-Instanz (Umami) steht: dann hier eintragen
-// und neu deployen. Leer = es wird nichts geladen (kein toter Request).
+// Nichts davon lädt ohne Einwilligung: weder die cookielose Reichweitenmessung
+// (Umami) noch der Google Tag Manager. Erst wenn der Besucher im Banner zustimmt,
+// werden die freigegebenen Dienste nachgeladen.
 const UMAMI_SRC = 'https://stats.autofahrerswelt.de/script.js';
 const UMAMI_WEBSITE_ID = '01ab6040-a11f-4e59-b91d-7347b688f525';
+const GTM_ID = 'GTM-PFPJLFVW';
 
 let umamiLoaded = false;
 function loadUmami() {
@@ -62,19 +66,38 @@ function loadUmami() {
   document.head.appendChild(s);
 }
 
-/** Wendet eine Einwilligung an: Umami immer (cookielos), Google nur bei Zustimmung. */
+let gtmLoaded = false;
+function loadGtm() {
+  if (gtmLoaded || !GTM_ID) return;
+  gtmLoaded = true;
+  // Standard-GTM-Loader – bewusst NICHT im <head>, sondern erst nach Einwilligung.
+  // Der Consent-Mode-Default (denied) und die gtag()-Funktion stehen im <head>.
+  (function (w, d, s, l, i) {
+    w[l] = w[l] || [];
+    w[l].push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+    const f = d.getElementsByTagName(s)[0];
+    const j = d.createElement(s);
+    j.async = true;
+    j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i;
+    f.parentNode.insertBefore(j, f);
+  })(window, document, 'script', 'dataLayer', GTM_ID);
+}
+
+/** Wendet eine Einwilligung an. Ohne Zustimmung wird nichts geladen. */
 export function applyConsent(c) {
-  // Umami ist cookielos → ohne Einwilligung erlaubt. Lädt bei jedem Seitenaufruf.
-  loadUmami();
-  // Google (GTM/GA4/Ads) über Consent Mode v2: volle Zustimmung nur bei c.ads.
+  // Consent-Mode-Status spiegeln (wird in dataLayer gepuffert, bis GTM lädt).
   syncGoogleConsent(c);
+  // Cookielose Reichweitenmessung (Umami) – nur mit Einwilligung in „analytics“.
+  if (c.analytics) loadUmami();
+  // Google Tag Manager erst laden, wenn der Besucher Statistik oder Werbung erlaubt.
+  if (c.analytics || c.ads) loadGtm();
 }
 
 // Spiegelt die Banner-Entscheidung für Google:
-//  - localStorage 'cookie_consent' = 'all' | 'essential' — liest der GTM-Snippet
-//    im <head> beim Seitenaufbau (vor dem ersten Google-Tag);
+//  - localStorage 'cookie_consent' = 'all' | 'essential' — liest das Consent-Mode-
+//    Snippet im <head> beim nächsten Seitenaufbau (setzt den Default-Status);
 //  - gtag('consent','update') — aktualisiert Consent Mode zur Laufzeit, sobald
-//    der Besucher im Banner klickt (ohne Reload).
+//    der Besucher im Banner klickt (wird gepuffert, bis GTM geladen ist).
 function syncGoogleConsent(c) {
   try {
     localStorage.setItem('cookie_consent', c.ads ? 'all' : 'essential');
@@ -82,16 +105,18 @@ function syncGoogleConsent(c) {
     /* privater Modus o. Ä. */
   }
   if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
-  const v = c.ads ? 'granted' : 'denied';
+  const ad = c.ads ? 'granted' : 'denied';
   window.gtag('consent', 'update', {
-    ad_storage: v,
-    ad_user_data: v,
-    ad_personalization: v,
-    analytics_storage: v,
+    ad_storage: ad,
+    ad_user_data: ad,
+    ad_personalization: ad,
+    analytics_storage: c.analytics ? 'granted' : 'denied',
   });
 }
 
-// Beim Laden anwenden, was schon entschieden wurde (Umami startet so sofort).
+// Beim Laden nur eine BEREITS getroffene Entscheidung anwenden. Ohne gespeicherte
+// Einwilligung lädt nichts – der Banner fragt zuerst.
 if (typeof window !== 'undefined') {
-  applyConsent(getConsent() ?? { analytics: false, ads: false });
+  const stored = getConsent();
+  if (stored) applyConsent(stored);
 }

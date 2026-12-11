@@ -127,8 +127,10 @@ export default function Privacy() {
             <dd>Art. 6 Abs. 1 lit. c DSGVO i. V. m. § 147 AO, § 257 HGB</dd>
           </div>
           <div>
-            <dt>Anonyme Reichweitenmessung für einen stabilen, nutzbaren Dienst</dt>
-            <dd>Art. 6 Abs. 1 lit. f DSGVO – berechtigtes Interesse an datensparsamer Statistik</dd>
+            <dt>
+              Anonyme, cookielose Reichweitenmessung (Umami) – nur bei Ihrer Einwilligung im Cookie-Banner
+            </dt>
+            <dd>Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG – Einwilligung, jederzeit widerruflich</dd>
           </div>
           <div>
             <dt>
@@ -269,19 +271,22 @@ export default function Privacy() {
           den von Ihnen gewünschten Dienst erforderlich und bedarf keiner Einwilligung (§ 25 Abs. 2 TDDDG).
         </p>
         <p>
-          <strong>Reichweitenmessung.</strong> Wir messen anonym und cookielos, wie unsere Seiten genutzt werden – mit
-          der selbst gehosteten Software Umami auf unserem eigenen Server. Dabei werden keine Cookies gesetzt, keine
-          geräteübergreifenden Profile gebildet und keine Daten an Dritte weitergegeben; IP-Adressen dienen nur der
-          Ableitung anonymer Kennzahlen und werden nicht gespeichert. Rechtsgrundlage ist unser berechtigtes Interesse
-          an einer datensparsamen Statistik (Art. 6 Abs. 1 lit. f DSGVO).
+          <strong>Reichweitenmessung (nur mit Einwilligung).</strong> Wir messen anonym und cookielos, wie unsere
+          Seiten genutzt werden – mit der selbst gehosteten Software Umami auf unserem eigenen Server. Dabei werden
+          keine Cookies gesetzt, keine geräteübergreifenden Profile gebildet und keine Daten an Dritte weitergegeben;
+          IP-Adressen dienen nur der Ableitung anonymer Kennzahlen und werden nicht gespeichert. Umami wird erst
+          geladen, wenn Sie im Cookie-Banner zustimmen – ohne Ihre Einwilligung findet keine Messung statt.
+          Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG), die Sie jederzeit über
+          „Cookie-Einstellungen“ im Seitenfuß widerrufen können.
         </p>
         <p>
           <strong>Google-Dienste (nur mit Einwilligung).</strong> Für Statistik- und Werbemessung binden wir über den
           Google Tag Manager die Dienste Google Analytics 4 und Google Ads ein (Anbieter: Google Ireland Limited,
-          Dublin). Wir nutzen den Google Consent Mode v2: Standardmäßig ist die Einwilligung verweigert – ohne Ihre
-          Zustimmung werden keine Cookies gesetzt und keine Kennungen gespeichert, Google erhält höchstens cookielose,
-          aggregierte Signale. Erst wenn Sie im Cookie-Banner „Alle akzeptieren“ wählen, setzen diese Dienste Cookies
-          (z.&nbsp;B. _ga, _ga_… sowie Cookies von Google Ads), erfassen Ihre Nutzung der Website und erstellen daraus
+          Dublin). Wir nutzen den Google Consent Mode v2 mit dem Standard „verweigert“. Ohne Ihre Zustimmung wird der
+          Google Tag Manager gar nicht erst geladen – es werden keine Cookies gesetzt, keine Kennungen gespeichert und
+          keine Daten an Google übertragen. Erst wenn Sie im Cookie-Banner „Alle akzeptieren“ wählen, werden diese
+          Dienste geladen, setzen Cookies (z.&nbsp;B. _ga, _ga_… sowie Cookies von Google Ads), erfassen Ihre Nutzung
+          der Website und erstellen daraus
           Statistiken sowie Werbe- und Conversion-Messungen; dabei können Daten an Google übermittelt und auch in den
           USA verarbeitet werden (siehe Drittländer). Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a
           DSGVO, § 25 Abs. 1 TDDDG). Sie können Ihre Einwilligung jederzeit über „Cookie-Einstellungen“ im Seitenfuß

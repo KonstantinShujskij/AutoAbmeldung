@@ -3,9 +3,9 @@ import { PRIVACY_PATH } from '../../../shared/legal.js';
 import { getConsent, saveConsent } from '../consent.js';
 
 // Cookie-/Einwilligungs-Banner. Erscheint beim ersten Besuch und wenn die
-// Einwilligungs-Version sich geändert hat. Die Statistik (Umami) ist cookielos
-// und braucht keine Zustimmung – der Banner holt die Einwilligung für künftiges
-// Marketing (Google Ads) und erfüllt zugleich die Hinweispflicht.
+// Einwilligungs-Version sich geändert hat. Ohne Zustimmung wird keinerlei
+// Reichweiten- oder Werbemessung geladen (weder Umami noch Google). „Nur
+// notwendige“ lädt nichts, „Alle akzeptieren“ erlaubt Statistik und Werbung.
 
 export default function CookieBanner() {
   const [open, setOpen] = useState(false);
@@ -30,9 +30,10 @@ export default function CookieBanner() {
         <div className="cookie__body">
           <h2 id="cookie-title" className="cookie__title">Cookies &amp; Statistik</h2>
           <p className="cookie__text">
-            Wir nutzen eine anonyme, cookielose Reichweitenmessung (Umami) – dafür ist keine
-            Einwilligung nötig. Für Statistik und Werbung mit Google-Diensten (Google Analytics,
-            Google Ads) setzen wir Cookies nur mit Ihrer Einwilligung. Mehr dazu in den{' '}
+            Nur technisch Notwendiges laden wir immer. Für die anonyme, cookielose
+            Reichweitenmessung (Umami) und für Statistik &amp; Werbung mit Google-Diensten
+            (Google Analytics, Google Ads) brauchen wir Ihre Einwilligung – ohne sie wird davon
+            nichts geladen. Mehr dazu in den{' '}
             <a href={PRIVACY_PATH}>Datenschutzhinweisen</a>.
           </p>
         </div>
@@ -40,7 +41,7 @@ export default function CookieBanner() {
           <button
             type="button"
             className="cookie__btn cookie__btn--ghost"
-            onClick={() => decide({ analytics: true, ads: false })}
+            onClick={() => decide({ analytics: false, ads: false })}
           >
             Nur notwendige
           </button>

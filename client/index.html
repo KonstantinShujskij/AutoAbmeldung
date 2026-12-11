@@ -22,7 +22,9 @@
       }
     </script>
 
-    <!-- Google Consent Mode v2 (muss VOR dem GTM-Code stehen) -->
+    <!-- Google Consent Mode v2: setzt NUR die Default-Status (alles „denied“) und
+         definiert gtag/dataLayer. Der Google Tag Manager selbst wird NICHT hier
+         geladen, sondern erst nach Einwilligung aus src/consent.js (loadGtm). -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
@@ -35,8 +37,9 @@
         'wait_for_update': 500
       });
 
-      // Die Wahl aus dem Cookie-Banner wird nach 'cookie_consent' gespiegelt
-      // (siehe src/consent.js). 'all' = volle Zustimmung.
+      // Für wiederkehrende Besucher, die bereits zugestimmt haben, den Default
+      // sofort auf „granted“ setzen (die Wahl spiegelt src/consent.js nach
+      // 'cookie_consent'). GTM selbst lädt trotzdem erst über consent.js.
       try {
         if (localStorage.getItem('cookie_consent') === 'all') {
           gtag('consent', 'update', {
@@ -48,20 +51,8 @@
         }
       } catch (e) {}
     </script>
-
-    <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-PFPJLFVW');</script>
-    <!-- End Google Tag Manager -->
   </head>
   <body>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PFPJLFVW"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
