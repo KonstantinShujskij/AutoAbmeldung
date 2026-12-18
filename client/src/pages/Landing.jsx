@@ -52,14 +52,6 @@ export default function Landing() {
               Jetzt starten
               <Arrow className="lp-btn__arrow" />
             </a>
-            <div className="lp-price">
-              <span className="lp-price__num">29,99&nbsp;€</span>
-              <span className="lp-price__label">
-                Festpreis
-                <br />
-                inkl. amtlicher Gebühr
-              </span>
-            </div>
           </div>
 
           <ul className="lp-ticks">
