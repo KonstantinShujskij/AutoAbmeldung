@@ -3,11 +3,11 @@ import { BrandMark } from './Decor.jsx';
 import { resetConsent } from '../consent.js';
 import { track } from '../analytics.js';
 
-export function Brand({ className = '' }) {
+export function Brand({ className = '', href = '/' }) {
   return (
     <a
       className={`brand ${className}`}
-      href="/"
+      href={href}
       aria-label="AutoAbmeldung – Startseite"
       onClick={() => track('click_logo')}
     >

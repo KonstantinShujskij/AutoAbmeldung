@@ -51,7 +51,7 @@ const clearDraft = () => {
   } catch { /* ignore */ }
 };
 
-export default function App() {
+export default function App({ brandHref = '/' } = {}) {
   const [form, setForm] = useState(loadDraft);
   const hpRef = useRef(null);
   const [touched, setTouched] = useState({});
@@ -234,7 +234,7 @@ export default function App() {
       {/* Мобильная шапка: логотип и прогресс закреплены сверху */}
       <header className="mbar">
         <div className="mbar__inner">
-          <Brand />
+          <Brand href={brandHref} />
           {!result && <MiniBar items={sections} />}
         </div>
       </header>
@@ -242,7 +242,7 @@ export default function App() {
       <main className="layout">
         {/* На десктопе колонка закреплена целиком, логотип в ней не двигается */}
         <aside className="aside">
-          <Brand className="brand--aside" />
+          <Brand className="brand--aside" href={brandHref} />
           <div className="hero hero--compact">
             <p className="kicker">Online-Abmeldung</p>
             <h1>

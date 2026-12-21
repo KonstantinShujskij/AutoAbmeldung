@@ -21,15 +21,37 @@ const STEPS = [
   },
 ];
 
-export default function Landing() {
+// Eine Landingpage-Komponente – für die Startseite `/` und für die eigenständigen
+// Kampagnen-Trichter (/abmeldung1 … /abmeldung10). Pro Seite anpassbar:
+//   formPath  – wohin „Jetzt starten“ führt (eigenes Formular der Kampagne)
+//   brandHref – wohin das Logo führt (so bleibt der Besucher im eigenen Trichter)
+//   kicker/title/lede – Texte; ohne Angabe die Standardtexte der Startseite
+export default function Landing({
+  formPath = ABMELDEN_PATH,
+  brandHref = '/',
+  kicker = 'Kfz-Abmeldung online',
+  title,
+  lede,
+}) {
   const start = () => track('click_jetzt_starten');
+  const heroTitle = title ?? (
+    <>
+      Melden Sie Ihr Auto in <em>5&nbsp;Minuten</em> ab.
+    </>
+  );
+  const heroLede = lede ?? (
+    <>
+      Online, ohne Termin und ohne Behördengang. Foto vom Fahrzeugschein hochladen, FIN&nbsp;bestätigen – den Rest
+      übernehmen wir.
+    </>
+  );
 
   return (
     <div className="app app--landing">
       <header className="lp-top">
         <div className="lp-top__inner">
-          <Brand />
-          <a className="lp-btn lp-btn--sm" href={ABMELDEN_PATH} onClick={start}>
+          <Brand href={brandHref} />
+          <a className="lp-btn lp-btn--sm" href={formPath} onClick={start}>
             Abmeldung starten
           </a>
         </div>
@@ -38,17 +60,12 @@ export default function Landing() {
       <main className="lp">
         {/* ───────── Hero ───────── */}
         <section className="lp-hero">
-          <p className="kicker">Kfz-Abmeldung online</p>
-          <h1 className="lp-hero__title">
-            Melden Sie Ihr Auto in <em>5&nbsp;Minuten</em> ab.
-          </h1>
-          <p className="lp-hero__lede">
-            Online, ohne Termin und ohne Behördengang. Foto vom Fahrzeugschein hochladen, FIN&nbsp;bestätigen – den
-            Rest übernehmen wir.
-          </p>
+          <p className="kicker">{kicker}</p>
+          <h1 className="lp-hero__title">{heroTitle}</h1>
+          <p className="lp-hero__lede">{heroLede}</p>
 
           <div className="lp-hero__cta">
-            <a className="lp-btn" href={ABMELDEN_PATH} onClick={start}>
+            <a className="lp-btn" href={formPath} onClick={start}>
               Jetzt starten
               <Arrow className="lp-btn__arrow" />
             </a>
@@ -89,7 +106,7 @@ export default function Landing() {
             ))}
           </div>
           <div className="lp-steps__cta">
-            <a className="lp-btn" href={ABMELDEN_PATH} onClick={start}>
+            <a className="lp-btn" href={formPath} onClick={start}>
               Jetzt starten
               <Arrow className="lp-btn__arrow" />
             </a>

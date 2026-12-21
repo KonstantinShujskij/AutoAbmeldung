@@ -18,6 +18,16 @@ import './styles/legal.css';
 import { ABMELDEN_PATH, IMPRESSUM_PATH, PRIVACY_PATH, RATGEBER_PATH, KOSTEN_PATH, FAQ_PATH } from '../../shared/legal.js';
 import App from './App.jsx';
 import Landing from './pages/Landing.jsx';
+import Abmeldung1 from './pages/campaigns/Abmeldung1.jsx';
+import Abmeldung2 from './pages/campaigns/Abmeldung2.jsx';
+import Abmeldung3 from './pages/campaigns/Abmeldung3.jsx';
+import Abmeldung4 from './pages/campaigns/Abmeldung4.jsx';
+import Abmeldung5 from './pages/campaigns/Abmeldung5.jsx';
+import Abmeldung6 from './pages/campaigns/Abmeldung6.jsx';
+import Abmeldung7 from './pages/campaigns/Abmeldung7.jsx';
+import Abmeldung8 from './pages/campaigns/Abmeldung8.jsx';
+import Abmeldung9 from './pages/campaigns/Abmeldung9.jsx';
+import Abmeldung10 from './pages/campaigns/Abmeldung10.jsx';
 import Impressum from './pages/Impressum.jsx';
 import Privacy from './pages/Privacy.jsx';
 import Ratgeber from './pages/Ratgeber.jsx';
@@ -37,6 +47,24 @@ const ROUTES = {
   [FAQ_PATH]: { Page: Faq, title: 'Häufige Fragen zur Auto-Abmeldung · AutoAbmeldung' },
   '/danke': { Page: Danke, title: 'Vielen Dank · AutoAbmeldung' },
 };
+
+// 10 самостоятельных воронок: у каждого номера свой лендинг (/abmeldungN) и своя
+// форма (/abmeldungN/formular). Техника общая — URL у каждого свой. В sitemap их нет,
+// сервер отдаёт их с noindex (см. SEO_ROUTES в server/index.js).
+const CAMPAIGN_LANDINGS = [
+  Abmeldung1, Abmeldung2, Abmeldung3, Abmeldung4, Abmeldung5,
+  Abmeldung6, Abmeldung7, Abmeldung8, Abmeldung9, Abmeldung10,
+];
+CAMPAIGN_LANDINGS.forEach((Page, i) => {
+  const n = i + 1;
+  const base = `/abmeldung${n}`;
+  ROUTES[base] = { Page, title: 'Auto online abmelden in 5 Minuten · AutoAbmeldung' };
+  ROUTES[`${base}/formular`] = {
+    Page: () => <App brandHref={base} />,
+    title: 'Fahrzeug abmelden – Ihre Angaben · AutoAbmeldung',
+  };
+});
+
 // '/' после срезания завершающих слэшей станет '' — возвращаем к '/'.
 const path = window.location.pathname.replace(/\/+$/, '') || '/';
 const route = ROUTES[path];
