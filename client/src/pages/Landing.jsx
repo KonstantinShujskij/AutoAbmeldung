@@ -6,20 +6,40 @@ import { track } from '../analytics.js';
 const STEPS = [
   {
     n: '01',
-    t: 'Fahrzeugschein fotografieren',
-    d: 'Laden Sie ein Foto der Zulassungsbescheinigung hoch – FIN und Kennzeichen lesen wir automatisch aus.',
+    t: 'Kennzeichen & FIN eingeben',
+    d: 'Kennzeichen, Fahrzeug-Identifizierungsnummer (FIN) und die Sicherheitscodes von Fahrzeugschein und Plaketten – alles direkt online, ganz ohne Foto.',
   },
   {
     n: '02',
-    t: 'Angaben bestätigen',
-    d: 'Prüfen Sie Halter, FIN und Kennzeichen und tragen Sie die Sicherheitscodes der Dokumente ein.',
+    t: 'Wir prüfen Ihre Angaben',
+    d: 'Wir kontrollieren die Daten auf Plausibilität und ermitteln die zuständige Zulassungsstelle für Sie.',
   },
   {
     n: '03',
     t: 'Zurücklehnen',
-    d: 'Wir übernehmen die Außerbetriebsetzung bei der zuständigen Zulassungsstelle. Den Bescheid erhalten Sie als PDF.',
+    d: 'Wir übernehmen die Außerbetriebsetzung. Den amtlichen Bescheid erhalten Sie als PDF per E-Mail – bezahlt wird erst nach erfolgreicher Abmeldung.',
   },
 ];
+
+const BENEFITS = [
+  'Amtlicher Bescheid per E-Mail',
+  'Rund um die Uhr, ohne Termin',
+  'Kein Gang zur Zulassungsstelle',
+  'Ohne Personalausweis, ohne eID',
+];
+
+// Behörde vs. online — die stärkste Überzeugungs-Tabelle vom Marktführer, angepasst.
+const COMPARE = [
+  { k: 'Termin', amt: 'Oft Tage im Voraus', online: 'Nicht nötig' },
+  { k: 'Wartezeit', amt: '30–120 Minuten', online: 'Keine' },
+  { k: 'Erreichbarkeit', amt: 'Nur zu Öffnungszeiten', online: 'Rund um die Uhr' },
+  { k: 'Zeitaufwand', amt: 'Ein halber Tag', online: 'Wenige Minuten' },
+  { k: 'Anfahrt', amt: 'Hin und zurück', online: 'Entfällt' },
+  { k: 'Bezahlung', amt: 'Gebühr sofort vor Ort', online: 'Erst nach erfolgreicher Abmeldung' },
+];
+
+// Nur Methoden anzeigen, die wir über Mollie wirklich anbieten.
+const PAY_METHODS = ['Visa', 'Mastercard', 'PayPal'];
 
 // Eine Landingpage-Komponente – für die Startseite `/` und für die eigenständigen
 // Kampagnen-Trichter (/abmeldung1 … /abmeldung10). Pro Seite anpassbar:
@@ -41,8 +61,8 @@ export default function Landing({
   );
   const heroLede = lede ?? (
     <>
-      Online, ohne Termin und ohne Behördengang. Foto vom Fahrzeugschein hochladen, FIN&nbsp;bestätigen – den Rest
-      übernehmen wir.
+      Online, ohne Termin und ohne Behördengang – <strong>ohne Personalausweis und ohne eID</strong>. Kennzeichen und
+      FIN&nbsp;eingeben, den Rest übernehmen wir.
     </>
   );
 
@@ -69,26 +89,43 @@ export default function Landing({
               Jetzt starten
               <Arrow className="lp-btn__arrow" />
             </a>
+            <span className="lp-hero__price">Festpreis 4,99&nbsp;€ · inkl. aller Gebühren</span>
           </div>
 
           <ul className="lp-ticks">
-            <li>
-              <Check className="lp-tick" /> Keine Wartezeit, kein Amt
-            </li>
-            <li>
-              <Check className="lp-tick" /> Sicher bezahlen über Mollie
-            </li>
-            <li>
-              <Check className="lp-tick" /> Amtlicher Bescheid als PDF
-            </li>
+            {BENEFITS.map((b) => (
+              <li key={b}>
+                <Check className="lp-tick" /> {b}
+              </li>
+            ))}
           </ul>
+
+          <div className="lp-usps">
+            <span className="lp-usp">
+              <Check className="lp-usp__ic" /> Zahlung erst nach erfolgreicher Abmeldung
+            </span>
+            <span className="lp-usp">
+              <Check className="lp-usp__ic" /> Geld-zurück-Garantie
+            </span>
+          </div>
 
           {/* Google-/рекламная критичная плашка: мы частная компания, не ведомство */}
           <p className="lp-disclaimer">
             <strong>AutoAbmeldung ist ein unabhängiger privater Dienstleister und keine Behörde.</strong> Wir
-            übernehmen die Außerbetriebsetzung für Sie bei der zuständigen Zulassungsstelle – gegen das oben genannte
-            Serviceentgelt.
+            übernehmen die Außerbetriebsetzung für Sie bei der zuständigen Zulassungsstelle – gegen ein Serviceentgelt
+            von 4,99&nbsp;€.
           </p>
+        </section>
+
+        {/* ───────── Vertrauensleiste ───────── */}
+        <section className="lp-trust" aria-label="Sicherheit und Datenschutz">
+          <span className="lp-trust__item">SSL-verschlüsselt</span>
+          <span className="lp-trust__sep" aria-hidden="true">·</span>
+          <span className="lp-trust__item">Daten in Deutschland</span>
+          <span className="lp-trust__sep" aria-hidden="true">·</span>
+          <span className="lp-trust__item">DSGVO-konform</span>
+          <span className="lp-trust__sep" aria-hidden="true">·</span>
+          <span className="lp-trust__item">Sichere Zahlung über Mollie</span>
         </section>
 
         {/* ───────── Ablauf ───────── */}
@@ -105,6 +142,65 @@ export default function Landing({
               </article>
             ))}
           </div>
+        </section>
+
+        {/* ───────── Behörde oder online? ───────── */}
+        <section className="lp-compare" aria-labelledby="lp-compare-h">
+          <h2 id="lp-compare-h" className="lp-compare__title">
+            Zulassungsstelle oder Wohnzimmer?
+          </h2>
+          <p className="lp-compare__lede">
+            Rechtlich derselbe Vorgang – nur ohne Anfahrt, Wartenummer und Öffnungszeiten.
+          </p>
+          <div className="lp-compare__table">
+            <div className="lp-compare__row lp-compare__row--head">
+              <span className="lp-compare__k" />
+              <span className="lp-compare__amt">Vor Ort im Amt</span>
+              <span className="lp-compare__online">Online mit uns</span>
+            </div>
+            {COMPARE.map((r) => (
+              <div className="lp-compare__row" key={r.k}>
+                <span className="lp-compare__k">{r.k}</span>
+                <span className="lp-compare__amt">{r.amt}</span>
+                <span className="lp-compare__online">
+                  <Check className="lp-compare__ic" /> {r.online}
+                </span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ───────── Versprechen ───────── */}
+        <section className="lp-promise" aria-labelledby="lp-promise-h">
+          <h2 id="lp-promise-h" className="lp-promise__title">
+            Ohne Risiko für Sie
+          </h2>
+          <div className="lp-promise__grid">
+            <article className="lp-promise__card">
+              <h3>Zahlung erst nach Erfolg</h3>
+              <p>Sie zahlen erst, wenn die Abmeldung bei der Zulassungsstelle erfolgreich war.</p>
+            </article>
+            <article className="lp-promise__card">
+              <h3>Geld-zurück-Garantie</h3>
+              <p>Klappt die Abmeldung nicht, erstatten wir Ihnen den vollen Betrag.</p>
+            </article>
+            <article className="lp-promise__card">
+              <h3>Fester Preis: 4,99&nbsp;€</h3>
+              <p>Inklusive aller Gebühren. Keine versteckten Kosten, kein Abo.</p>
+            </article>
+          </div>
+
+          <div className="lp-pay" aria-label="Zahlungsarten">
+            <span className="lp-pay__label">Sicher bezahlen</span>
+            <span className="lp-pay__methods">
+              {PAY_METHODS.map((m) => (
+                <span className="lp-pay__chip" key={m}>
+                  {m}
+                </span>
+              ))}
+            </span>
+          </div>
+
           <div className="lp-steps__cta">
             <a className="lp-btn" href={formPath} onClick={start}>
               Jetzt starten

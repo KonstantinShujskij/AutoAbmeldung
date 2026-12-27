@@ -1,5 +1,5 @@
 import { CODE_RULES } from '../../../shared/validation.js';
-import { Stamp } from './Decor.jsx';
+import { Stamp, Check } from './Decor.jsx';
 import { PlateView } from './Plate.jsx';
 import { track } from '../analytics.js';
 
@@ -9,6 +9,8 @@ export function Confirmation({ result, onReset }) {
   const v = result.values;
   const codesTotal = Object.keys(CODE_RULES).length;
   const codesGiven = Object.keys(CODE_RULES).filter((k) => v[k]).length;
+  const amount = result.amount ? result.amount.replace('.', ',') : null;
+  const amountLabel = amount ? `${amount} €` : null;
 
   return (
     <section className="receipt" aria-labelledby="receipt-title">
@@ -24,17 +26,31 @@ export function Confirmation({ result, onReset }) {
         Eine Kopie geht an <strong>{v.email}</strong>.
       </p>
 
-      {result.checkoutUrl && (
-        <div className="receipt__pay">
-          <a className="btn-pay" href={result.checkoutUrl} onClick={() => track('click_jetzt_bezahlen')}>
-            Jetzt bezahlen{result.amount ? ` · ${result.amount.replace('.', ',')} €` : ''}
-          </a>
-          <p className="receipt__pay-note">
-            Sichere Zahlung über Mollie. Den Zahlungslink finden Sie auch in Ihrer E-Mail.
-          </p>
-        </div>
-      )}
+      {/* Zusicherung: nichts weiter zu tun, Zahlung später möglich */}
+      <div className="receipt__assure">
+        <Check className="receipt__assure-ic" />
+        <p>
+          <strong>Sie müssen jetzt nichts weiter tun.</strong> Ihr Auftrag liegt bei uns – wir kümmern uns um die
+          Abmeldung bei der Zulassungsstelle. Bezahlen können Sie bequem jetzt oder später über den Link in Ihrer
+          E-Mail.
+        </p>
+      </div>
 
+      {/* So geht es weiter */}
+      <div className="receipt__next">
+        <h3>So geht es weiter</h3>
+        <ol>
+          <li>Ihr Antrag ist eingegangen – wir prüfen Ihre Angaben und ermitteln die zuständige Zulassungsstelle.</li>
+          <li>Wir setzen Ihr Fahrzeug außer Betrieb und erledigen den Behördengang für Sie.</li>
+          <li>Den amtlichen Bescheid erhalten Sie als PDF per E-Mail.</li>
+          <li>
+            Die Zahlung{amountLabel ? ` (${amountLabel})` : ''} erledigen Sie bequem per Link – jetzt unten oder später
+            aus Ihrer E-Mail.
+          </li>
+        </ol>
+      </div>
+
+      {/* Angaben */}
       <dl className="receipt__list">
         <div>
           <dt>Halter</dt>
@@ -66,24 +82,43 @@ export function Confirmation({ result, onReset }) {
         </div>
       </dl>
 
-      <div className="receipt__next">
-        <h3>So geht es weiter</h3>
-        <ol>
-          {result.checkoutUrl ? (
-            <>
-              <li>Sie können jetzt oben direkt bezahlen – oder Sie warten auf unsere Zahlungsaufforderung per E-Mail.</li>
-              <li>Wir prüfen Ihre Angaben und ermitteln die zuständige Zulassungsbehörde.</li>
-              <li>Nach Zahlungseingang melden wir das Fahrzeug ab und senden Ihnen den amtlichen Bescheid per E-Mail.</li>
-            </>
-          ) : (
-            <>
-              <li>Wir prüfen Ihre Angaben auf Plausibilität.</li>
-              <li>Wir ermitteln die zuständige Zulassungsbehörde.</li>
-              <li>Sie erhalten per E-Mail den Link zur Zahlung.</li>
-            </>
-          )}
-        </ol>
-      </div>
+      {/* Kostenübersicht */}
+      {amountLabel && (
+        <div className="receipt__cost">
+          <h3>Kostenübersicht</h3>
+          <dl className="cost">
+            <div>
+              <dt>Serviceentgelt (inkl. Behördengebühr &amp; Bearbeitung)</dt>
+              <dd>{amountLabel}</dd>
+            </div>
+            <div>
+              <dt>Amtlicher Bescheid per E-Mail</dt>
+              <dd>inklusive</dd>
+            </div>
+            <div>
+              <dt>Weitere Kosten</dt>
+              <dd>keine</dd>
+            </div>
+            <div className="cost__total">
+              <dt>Gesamt</dt>
+              <dd>{amountLabel}</dd>
+            </div>
+          </dl>
+          <p className="cost__note">Inkl. MwSt. Keine versteckten Kosten, kein Abo.</p>
+        </div>
+      )}
+
+      {/* Zahlung – bewusst unten, nachdem alles erklärt ist */}
+      {result.checkoutUrl && (
+        <div className="receipt__pay">
+          <a className="btn-pay" href={result.checkoutUrl} onClick={() => track('click_jetzt_bezahlen')}>
+            Jetzt bezahlen{amountLabel ? ` · ${amountLabel}` : ''}
+          </a>
+          <p className="receipt__pay-note">
+            Sichere Zahlung über Mollie. Lieber später? Den Zahlungslink finden Sie auch in Ihrer E-Mail.
+          </p>
+        </div>
+      )}
 
       <button
         type="button"

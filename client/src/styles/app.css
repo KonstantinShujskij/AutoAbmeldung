@@ -1477,6 +1477,77 @@
   margin-top: 4px;
 }
 
+/* Зацепка: «ничего больше делать не нужно» */
+.receipt__assure {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin: 0 0 24px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.receipt__assure-ic {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  color: var(--brand);
+}
+.receipt__assure p {
+  margin: 0;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.receipt__assure strong {
+  color: var(--ink);
+}
+
+/* Расчёт стоимости */
+.receipt__cost {
+  margin: 0 0 24px;
+}
+.receipt__cost h3 {
+  margin: 0 0 10px;
+  font-family: var(--f-display);
+  font-size: 19px;
+  font-weight: 500;
+}
+.cost {
+  margin: 0;
+  border-top: 1px solid var(--line-2);
+}
+.cost > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 0;
+  border-bottom: 1px dashed var(--line-2);
+  color: var(--ink-2);
+}
+.cost dt {
+  margin: 0;
+}
+.cost dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.cost__total {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.cost__total dd {
+  color: var(--brand-ink);
+}
+.cost__note {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
 /* ───────── Подвал ───────── */
 
 .footer {
@@ -2329,4 +2400,184 @@
 @media (max-width: 560px) {
   .lp-top .lp-btn { display: none; }
   .lp-top__inner { justify-content: flex-start; }
+}
+
+/* Preis neben dem Hero-CTA */
+.lp-hero__price {
+  font: 500 14px/1.3 var(--f-mono);
+  letter-spacing: 0.02em;
+  color: var(--ink-2);
+}
+
+/* USP-Zeile (Differenzierer ggü. Mitbewerbern) */
+.lp-usps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 14px;
+  margin: 18px 0 0;
+}
+.lp-usp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border: 1px solid var(--brand);
+  border-radius: 999px;
+  background: var(--brand-wash);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--brand-ink);
+}
+.lp-usp__ic { width: 15px; height: 15px; flex: none; color: var(--brand); }
+
+/* Vertrauensleiste */
+.lp-trust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 10px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  font: 500 12.5px/1.2 var(--f-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.lp-trust__sep { color: var(--line); }
+
+/* Vergleich: Amt vs. online */
+.lp-compare {
+  padding: clamp(28px, 5vw, 48px) 0 clamp(36px, 6vw, 64px);
+  border-top: 1px solid var(--line);
+}
+.lp-compare__title {
+  margin: 0 0 8px;
+  font-family: var(--f-display);
+  font-weight: 450;
+  font-size: clamp(26px, 3.4vw, 36px);
+  letter-spacing: -0.015em;
+  text-align: center;
+  color: var(--ink);
+}
+.lp-compare__lede {
+  max-width: 52ch;
+  margin: 0 auto clamp(22px, 3vw, 30px);
+  text-align: center;
+  color: var(--ink-2);
+}
+.lp-compare__table {
+  max-width: 760px;
+  margin: 0 auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  overflow: hidden;
+  box-shadow: var(--shadow-sheet);
+}
+.lp-compare__row {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1.2fr;
+  gap: 12px;
+  align-items: center;
+  padding: 13px clamp(14px, 2.4vw, 22px);
+  border-bottom: 1px solid var(--line-2);
+}
+.lp-compare__row:last-child { border-bottom: 0; }
+.lp-compare__row--head {
+  background: var(--paper-hi);
+  font: 600 11px/1.2 var(--f-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.lp-compare__k { font-weight: 500; color: var(--ink); }
+.lp-compare__row--head .lp-compare__k { font-weight: 600; }
+.lp-compare__amt { color: var(--ink-3); }
+.lp-compare__online {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.lp-compare__row--head .lp-compare__online { color: var(--brand-ink); }
+.lp-compare__ic { width: 16px; height: 16px; flex: none; color: var(--brand); }
+
+/* Versprechen (Garantie, Zahlung nach Erfolg, Festpreis) */
+.lp-promise {
+  padding: clamp(28px, 5vw, 48px) 0 clamp(44px, 7vw, 76px);
+  border-top: 1px solid var(--line);
+}
+.lp-promise__title {
+  margin: 0 0 clamp(22px, 3vw, 30px);
+  font-family: var(--f-display);
+  font-weight: 450;
+  font-size: clamp(26px, 3.4vw, 36px);
+  letter-spacing: -0.015em;
+  text-align: center;
+  color: var(--ink);
+}
+.lp-promise__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(14px, 2vw, 22px);
+}
+.lp-promise__card {
+  padding: 22px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: var(--shadow-sheet);
+  text-align: center;
+}
+.lp-promise__card h3 {
+  margin: 0 0 8px;
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: 19px;
+  color: var(--ink);
+}
+.lp-promise__card p { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--ink-2); }
+
+/* Zahlungsarten */
+.lp-pay {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 14px;
+  margin: clamp(24px, 4vw, 34px) 0 0;
+}
+.lp-pay__label {
+  font: 500 12px/1 var(--f-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.lp-pay__methods { display: inline-flex; flex-wrap: wrap; gap: 8px; }
+.lp-pay__chip {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--paper-hi);
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+@media (max-width: 720px) {
+  .lp-promise__grid { grid-template-columns: 1fr; }
+  .lp-compare__row { grid-template-columns: 1fr 1fr; gap: 6px 12px; }
+  .lp-compare__row--head { display: none; }
+  .lp-compare__k {
+    grid-column: 1 / -1;
+    font: 600 11px/1.2 var(--f-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .lp-compare__amt::before { content: 'Amt: '; color: var(--ink-3); }
+  .lp-compare__online::before { content: 'Online: '; color: var(--ink-3); font-weight: 400; }
 }
