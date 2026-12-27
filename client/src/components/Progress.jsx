@@ -1,11 +1,11 @@
 import { Check } from './Decor.jsx';
 
-export function Progress({ items, onJump }) {
+export function Progress({ items, onJump, activeId }) {
   return (
     <ol className="progress">
       {items.map((it) => (
-        <li key={it.id} className={it.done ? 'is-done' : ''}>
-          <button type="button" onClick={() => onJump(it.id)}>
+        <li key={it.id} className={`${it.done ? 'is-done' : ''}${it.id === activeId ? ' is-active' : ''}`}>
+          <button type="button" onClick={() => onJump(it.id)} aria-current={it.id === activeId ? 'step' : undefined}>
             <span className="progress__num">{it.done ? <Check className="progress__check" /> : it.num}</span>
             <span className="progress__text">
               <strong>{it.title}</strong>

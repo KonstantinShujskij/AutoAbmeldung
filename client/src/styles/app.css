@@ -1309,6 +1309,59 @@
   color: var(--paper);
 }
 
+/* ───────── Assistent: Zurück-Knopf und aktiver Schritt ───────── */
+
+.wnav {
+  display: flex;
+  margin-bottom: 14px;
+  animation: rise 0.5s var(--ease) both;
+}
+
+.wback {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px 11px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper-hi);
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.wback:hover {
+  border-color: var(--ink);
+}
+
+.wback:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.wback__icon {
+  width: 18px;
+  height: 18px;
+  transform: rotate(180deg);
+}
+
+.progress li.is-active > button {
+  background: var(--paper-hi);
+  box-shadow: inset 2px 0 0 var(--brand);
+}
+
+.progress li.is-active .progress__num {
+  border-style: solid;
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.progress li.is-active .progress__text strong {
+  color: var(--brand);
+}
+
 /* ───────── Подтверждение ───────── */
 
 .receipt {
