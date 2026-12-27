@@ -1,3 +1,5 @@
+// Должен выполниться раньше React: делает DOM устойчивым к Google Translate.
+import './translate-guard.js';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
