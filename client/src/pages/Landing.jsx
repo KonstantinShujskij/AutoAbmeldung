@@ -41,6 +41,21 @@ const COMPARE = [
 // Nur Methoden anzeigen, die wir über Mollie wirklich anbieten.
 const PAY_METHODS = ['Visa', 'Mastercard', 'PayPal'];
 
+// ECHTE Kundenbewertungen hier eintragen (keine erfundenen – in DE wettbewerbswidrig).
+// Beispiel: { name: 'M. Schröder', city: 'Dortmund', rating: 5, text: '…' }
+// Leeres Array = Abschnitt wird nicht angezeigt.
+const REVIEWS = [];
+
+function Stars({ n }) {
+  const full = Math.max(0, Math.min(5, n));
+  return (
+    <span className="rev__stars" aria-label={`${full} von 5 Sternen`}>
+      <span className="rev__stars-full">{'★★★★★'.slice(0, full)}</span>
+      <span className="rev__stars-empty">{'★★★★★'.slice(full)}</span>
+    </span>
+  );
+}
+
 // Eine Landingpage-Komponente – für die Startseite `/` und für die eigenständigen
 // Kampagnen-Trichter (/abmeldung1 … /abmeldung10). Pro Seite anpassbar:
 //   formPath  – wohin „Jetzt starten“ führt (eigenes Formular der Kampagne)
@@ -144,6 +159,31 @@ export default function Landing({
           </div>
         </section>
 
+        {/* ───────── Lifestyle / Vertrauen ───────── */}
+        <section className="lp-life">
+          <div className="lp-life__media">
+            <img
+              src="/brand/kunde-stadt.jpg"
+              alt="Zufriedener Autohalter unterwegs in der Stadt"
+              loading="lazy"
+              width="1200"
+              height="800"
+            />
+          </div>
+          <div className="lp-life__text">
+            <p className="kicker">Entspannt erledigt</p>
+            <h2>Weniger Behörde, mehr Alltag.</h2>
+            <p>
+              Statt Wartenummer und Öffnungszeiten: Angaben online eingeben, zurücklehnen – den Behördengang übernehmen
+              wir. Und bezahlt wird erst, wenn Ihr Fahrzeug erfolgreich abgemeldet ist.
+            </p>
+            <a className="lp-btn" href={formPath} onClick={start}>
+              Jetzt starten
+              <Arrow className="lp-btn__arrow" />
+            </a>
+          </div>
+        </section>
+
         {/* ───────── Behörde oder online? ───────── */}
         <section className="lp-compare" aria-labelledby="lp-compare-h">
           <h2 id="lp-compare-h" className="lp-compare__title">
@@ -169,6 +209,27 @@ export default function Landing({
             ))}
           </div>
         </section>
+
+        {/* ───────── Bewertungen (nur echte) ───────── */}
+        {REVIEWS.length > 0 && (
+          <section className="lp-reviews" aria-labelledby="lp-reviews-h">
+            <h2 id="lp-reviews-h" className="lp-reviews__title">
+              Das sagen unsere Kunden
+            </h2>
+            <div className="lp-reviews__grid">
+              {REVIEWS.map((r, i) => (
+                <article className="rev" key={i}>
+                  <Stars n={r.rating} />
+                  <p className="rev__text">„{r.text}“</p>
+                  <p className="rev__who">
+                    {r.name}
+                    {r.city ? `, ${r.city}` : ''}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* ───────── Versprechen ───────── */}
         <section className="lp-promise" aria-labelledby="lp-promise-h">
