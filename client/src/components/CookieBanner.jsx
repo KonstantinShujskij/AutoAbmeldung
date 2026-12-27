@@ -3,9 +3,10 @@ import { PRIVACY_PATH } from '../../../shared/legal.js';
 import { getConsent, saveConsent } from '../consent.js';
 
 // Cookie-/Einwilligungs-Banner. Erscheint beim ersten Besuch und wenn die
-// Einwilligungs-Version sich geändert hat. Ohne Zustimmung wird keinerlei
-// Reichweiten- oder Werbemessung geladen (weder Umami noch Google). „Nur
-// notwendige“ lädt nichts, „Alle akzeptieren“ erlaubt Statistik und Werbung.
+// Einwilligungs-Version sich geändert hat. Die cookielose Reichweitenmessung
+// (Umami) läuft immer – dafür ist keine Zustimmung nötig. Der Banner betrifft nur
+// die Google-Dienste: „Nur notwendige“ lädt kein Google, „Alle akzeptieren“
+// erlaubt Google-Statistik und -Werbung.
 
 export default function CookieBanner() {
   const [open, setOpen] = useState(false);
@@ -30,10 +31,10 @@ export default function CookieBanner() {
         <div className="cookie__body">
           <h2 id="cookie-title" className="cookie__title">Cookies &amp; Statistik</h2>
           <p className="cookie__text">
-            Nur technisch Notwendiges laden wir immer. Für die anonyme, cookielose
-            Reichweitenmessung (Umami) und für Statistik &amp; Werbung mit Google-Diensten
-            (Google Analytics, Google Ads) brauchen wir Ihre Einwilligung – ohne sie wird davon
-            nichts geladen. Mehr dazu in den{' '}
+            Für eine anonyme, cookielose Reichweitenmessung (Umami, auf unserem eigenen
+            Server) setzen wir keine Cookies und brauchen keine Einwilligung. Für Statistik
+            &amp; Werbung mit Google-Diensten (Google Analytics, Google Ads) bitten wir um Ihre
+            Einwilligung – ohne sie wird davon nichts geladen. Mehr dazu in den{' '}
             <a href={PRIVACY_PATH}>Datenschutzhinweisen</a>.
           </p>
         </div>

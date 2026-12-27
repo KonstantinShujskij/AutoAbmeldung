@@ -19,7 +19,7 @@ export default function Kosten() {
       meta={<><span className="dot" /> Transparent, ein Festpreis</>}
       docTitle="Was kostet die Online-Abmeldung?"
       docSub="Ein Festpreis – inklusive der amtlichen Gebühr."
-      lede={<>Die Online-Abmeldung kostet bei uns <strong>29,99&nbsp;€</strong> als Festpreis. Darin ist die amtliche Gebühr der Zulassungsbehörde bereits enthalten – es kommen keine weiteren Kosten hinzu.</>}
+      lede={<>Die Online-Abmeldung kostet bei uns <strong>4,99&nbsp;€</strong> als Festpreis. Darin ist die amtliche Gebühr der Zulassungsbehörde bereits enthalten – es kommen keine weiteren Kosten hinzu.</>}
     >
       <Section id="preis">
         <dl className="basis">
@@ -33,7 +33,7 @@ export default function Kosten() {
           </div>
           <div>
             <dt>Gesamt</dt>
-            <dd><strong>29,99&nbsp;€</strong></dd>
+            <dd><strong>4,99&nbsp;€</strong></dd>
           </div>
         </dl>
       </Section>

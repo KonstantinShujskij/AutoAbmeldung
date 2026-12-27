@@ -38,7 +38,8 @@ import CookieBanner from './components/CookieBanner.jsx';
 
 // Несколько страниц — роутер не нужен. Vite и Express отдают index.html на любой путь.
 const ROUTES = {
-  '/': { Page: Landing, title: 'Auto online abmelden in 5 Minuten · AutoAbmeldung' },
+  // Главная теперь ведёт сразу на форму (лендинг временно убран — снижаем трение).
+  '/': { Page: App, title: 'Fahrzeug abmelden – Ihre Angaben · AutoAbmeldung' },
   [ABMELDEN_PATH]: { Page: App, title: 'Fahrzeug abmelden – Ihre Angaben · AutoAbmeldung' },
   [PRIVACY_PATH]: { Page: Privacy, title: 'Datenschutzhinweise · AutoAbmeldung' },
   [IMPRESSUM_PATH]: { Page: Impressum, title: 'Impressum · AutoAbmeldung' },

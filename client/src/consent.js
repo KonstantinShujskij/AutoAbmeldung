@@ -1,10 +1,11 @@
 // Einwilligungs-Status (Cookie-Banner).
 //
-// Grundsatz: Ohne Einwilligung wird KEINE Reichweiten- oder Werbemessung geladen –
-// weder Umami noch der Google Tag Manager. Der Banner erhebt zwei Kategorien:
-//  - analytics: cookielose Reichweitenmessung (Umami) + Google Analytics,
-//  - ads: Google Ads / Werbemessung.
-// Erst nach Zustimmung werden die jeweils freigegebenen Dienste nachgeladen.
+// Grundsatz:
+//  - Die anonyme, cookielose Reichweitenmessung (Umami, eigener Server) läuft IMMER –
+//    ohne Cookies und ohne Zugriff aufs Endgerät, daher ohne Einwilligung (§ 25 Abs. 2 TDDDG).
+//  - Google-Dienste (Tag Manager, Analytics 4, Ads) laden NUR nach Einwilligung.
+// Der Banner erhebt zwei Kategorien, die beide ausschließlich Google betreffen:
+//  - analytics: Google Analytics, - ads: Google Ads / Werbemessung.
 
 const KEY = 'aa_consent';
 // Version hochzählen, wenn sich die Kategorien/der Text ändern → Banner erscheint erneut.
@@ -47,9 +48,8 @@ export function resetConsent() {
 }
 
 // ─── Tags laden ──────────────────────────────────────────────────────────────
-// Nichts davon lädt ohne Einwilligung: weder die cookielose Reichweitenmessung
-// (Umami) noch der Google Tag Manager. Erst wenn der Besucher im Banner zustimmt,
-// werden die freigegebenen Dienste nachgeladen.
+// Umami (cookielos) lädt immer beim Seitenaufruf – ohne Einwilligung. Der Google
+// Tag Manager lädt erst, wenn der Besucher im Banner Statistik oder Werbung erlaubt.
 const UMAMI_SRC = 'https://stats.autofahrerswelt.de/script.js';
 const UMAMI_WEBSITE_ID = '01ab6040-a11f-4e59-b91d-7347b688f525';
 const GTM_ID = 'GTM-PFPJLFVW';
@@ -83,12 +83,10 @@ function loadGtm() {
   })(window, document, 'script', 'dataLayer', GTM_ID);
 }
 
-/** Wendet eine Einwilligung an. Ohne Zustimmung wird nichts geladen. */
+/** Wendet eine Einwilligung für die Google-Dienste an (Umami läuft davon unabhängig). */
 export function applyConsent(c) {
   // Consent-Mode-Status spiegeln (wird in dataLayer gepuffert, bis GTM lädt).
   syncGoogleConsent(c);
-  // Cookielose Reichweitenmessung (Umami) – nur mit Einwilligung in „analytics“.
-  if (c.analytics) loadUmami();
   // Google Tag Manager erst laden, wenn der Besucher Statistik oder Werbung erlaubt.
   if (c.analytics || c.ads) loadGtm();
 }
@@ -114,9 +112,10 @@ function syncGoogleConsent(c) {
   });
 }
 
-// Beim Laden nur eine BEREITS getroffene Entscheidung anwenden. Ohne gespeicherte
-// Einwilligung lädt nichts – der Banner fragt zuerst.
+// Beim Laden: cookielose Reichweitenmessung (Umami) immer starten – ohne Cookies,
+// daher ohne Einwilligung. Google-Dienste nur, wenn bereits eingewilligt wurde.
 if (typeof window !== 'undefined') {
+  loadUmami();
   const stored = getConsent();
   if (stored) applyConsent(stored);
 }

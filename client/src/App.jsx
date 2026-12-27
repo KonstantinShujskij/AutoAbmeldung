@@ -17,7 +17,8 @@ import { Arrow, Check } from './components/Decor.jsx';
 import { FieldCell, VinRuler } from './components/FieldCell.jsx';
 import { AddrCombo } from './components/AddrCombo.jsx';
 import { track } from './analytics.js';
-import { DocScan } from './components/DocScan.jsx';
+// Foto-Upload temporär entfernt (weniger Reibung für Werbe-Traffic):
+// import { DocScan } from './components/DocScan.jsx';
 import { PlateInput, PlateView } from './components/Plate.jsx';
 import { MiniBar, Progress } from './components/Progress.jsx';
 import { DEMO_FORM } from './demo.js';
@@ -63,6 +64,8 @@ export default function App({ brandHref = '/' } = {}) {
   const [fromScan, setFromScan] = useState({});
   // Id фото на сервере — уйдёт вместе с заявкой, чтобы приложить фото к уведомлению.
   const [scanId, setScanId] = useState(null);
+  // Поэтапная форма: сначала только контакт, остальное открывается по «Weiter».
+  const [expanded, setExpanded] = useState(false);
 
   const { errors } = useMemo(() => validateApplication(form), [form]);
   const openCount = Object.keys(errors).length;
@@ -152,6 +155,18 @@ export default function App({ brandHref = '/' } = {}) {
     return true;
   };
 
+  // Первый шаг: только контакт. С валидным e-mail открываем остальную форму.
+  const continueToDetails = () => {
+    touch('email');
+    if (errors.email) {
+      focusFirstError({ email: errors.email });
+      return;
+    }
+    track('click_weiter');
+    setExpanded(true);
+    requestAnimationFrame(() => jumpTo('halter'));
+  };
+
   async function handleSubmit(e) {
     e.preventDefault();
     if (sending) return;
@@ -203,6 +218,7 @@ export default function App({ brandHref = '/' } = {}) {
     setFromScan({});
     setScanId(null);
     setResult(null);
+    setExpanded(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -284,7 +300,7 @@ export default function App({ brandHref = '/' } = {}) {
                 aria-hidden="true"
               />
 
-              <DocScan onResult={applyScan} />
+              {/* Foto-Upload temporär entfernt – weniger Reibung; Angaben werden von Hand eingegeben */}
 
               {/* 01 · Kontakt */}
               <section id="kontakt" className="sheet" style={{ '--i': 0 }} aria-labelledby="kontakt-title">
@@ -314,6 +330,22 @@ export default function App({ brandHref = '/' } = {}) {
                 </div>
               </section>
 
+              {/* Erster Schritt erledigt → Rest der Angaben öffnen */}
+              {!expanded && (
+                <div className="submit">
+                  <div className="submit__text">
+                    <strong>Nur noch Ihre E-Mail.</strong>
+                    <span>Danach öffnen sich die übrigen Angaben – Schritt für Schritt, ohne Dokumenten-Upload.</span>
+                  </div>
+                  <button type="button" className="btn-primary" onClick={continueToDetails}>
+                    Weiter
+                    <Arrow className="btn-primary__arrow" />
+                  </button>
+                </div>
+              )}
+
+              {expanded && (
+                <>
               {/* 02 · Halter */}
               <section id="halter" className="sheet" style={{ '--i': 1 }} aria-labelledby="halter-title">
                 <header className="sheet__head">
@@ -549,6 +581,8 @@ export default function App({ brandHref = '/' } = {}) {
                   <Arrow className="btn-primary__arrow" />
                 </button>
               </div>
+                </>
+              )}
             </form>
           )}
         </div>

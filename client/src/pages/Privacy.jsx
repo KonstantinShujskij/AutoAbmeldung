@@ -128,9 +128,13 @@ export default function Privacy() {
           </div>
           <div>
             <dt>
-              Anonyme, cookielose Reichweitenmessung (Umami) – nur bei Ihrer Einwilligung im Cookie-Banner
+              Anonyme, cookielose Reichweitenmessung (Umami, auf unserem eigenen Server) – ohne Cookies und ohne
+              Zugriff auf Ihr Endgerät, daher ohne Einwilligung
             </dt>
-            <dd>Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG – Einwilligung, jederzeit widerruflich</dd>
+            <dd>
+              Art. 6 Abs. 1 lit. f DSGVO – berechtigtes Interesse an statistischer Reichweitenmessung; § 25 Abs. 2
+              Nr. 2 TDDDG (kein Zugriff aufs Endgerät). Sie können jederzeit widersprechen.
+            </dd>
           </div>
           <div>
             <dt>
@@ -271,13 +275,14 @@ export default function Privacy() {
           den von Ihnen gewünschten Dienst erforderlich und bedarf keiner Einwilligung (§ 25 Abs. 2 TDDDG).
         </p>
         <p>
-          <strong>Reichweitenmessung (nur mit Einwilligung).</strong> Wir messen anonym und cookielos, wie unsere
-          Seiten genutzt werden – mit der selbst gehosteten Software Umami auf unserem eigenen Server. Dabei werden
-          keine Cookies gesetzt, keine geräteübergreifenden Profile gebildet und keine Daten an Dritte weitergegeben;
-          IP-Adressen dienen nur der Ableitung anonymer Kennzahlen und werden nicht gespeichert. Umami wird erst
-          geladen, wenn Sie im Cookie-Banner zustimmen – ohne Ihre Einwilligung findet keine Messung statt.
-          Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG), die Sie jederzeit über
-          „Cookie-Einstellungen“ im Seitenfuß widerrufen können.
+          <strong>Reichweitenmessung (cookielos, ohne Einwilligung).</strong> Wir messen anonym und cookielos, wie
+          unsere Seiten genutzt werden – mit der selbst gehosteten Software Umami auf unserem eigenen Server. Dabei
+          werden keine Cookies gesetzt, keine Informationen auf Ihrem Endgerät gespeichert oder ausgelesen, keine
+          geräteübergreifenden Profile gebildet und keine Daten an Dritte weitergegeben; IP-Adressen dienen nur der
+          Ableitung anonymer Kennzahlen und werden nicht gespeichert. Weil dabei nicht auf Ihr Endgerät zugegriffen
+          wird, ist hierfür keine Einwilligung erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG); Rechtsgrundlage der
+          Verarbeitung ist unser berechtigtes Interesse an einer statistischen Reichweitenmessung (Art. 6 Abs. 1
+          lit. f DSGVO). Sie können dieser Messung jederzeit widersprechen (siehe „Ihre Rechte“).
         </p>
         <p>
           <strong>Google-Dienste (nur mit Einwilligung).</strong> Für Statistik- und Werbemessung binden wir über den
