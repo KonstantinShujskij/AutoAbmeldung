@@ -1,6 +1,7 @@
 import { ABMELDEN_PATH, KOSTEN_PATH, FAQ_PATH } from '../../../shared/legal.js';
 import { Brand, Footer } from '../components/Chrome.jsx';
 import { Arrow, Check } from '../components/Decor.jsx';
+import { TrustpilotCta } from '../components/TrustpilotCta.jsx';
 import { track } from '../analytics.js';
 
 const STEPS = [
@@ -272,6 +273,14 @@ export default function Landing({
               <a href={FAQ_PATH}>Häufige Fragen</a>
             </span>
           </div>
+        </section>
+
+        {/* ───────── Bewertung abgeben (echte Reviews sammeln) ───────── */}
+        <section className="lp-review-cta">
+          <TrustpilotCta
+            variant="soft"
+            note="Schon abgemeldet? Wir freuen uns über Ihre ehrliche Bewertung auf Trustpilot."
+          />
         </section>
       </main>
 

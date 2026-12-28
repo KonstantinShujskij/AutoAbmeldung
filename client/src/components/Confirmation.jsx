@@ -1,6 +1,7 @@
 import { CODE_RULES } from '../../../shared/validation.js';
 import { Stamp, Check } from './Decor.jsx';
 import { PlateView } from './Plate.jsx';
+import { TrustpilotCta } from './TrustpilotCta.jsx';
 import { track } from '../analytics.js';
 
 const dateFmt = new Intl.DateTimeFormat('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
@@ -119,6 +120,11 @@ export function Confirmation({ result, onReset }) {
           </p>
         </div>
       )}
+
+      {/* Bewertung abgeben — echte Reviews bei Trustpilot sammeln */}
+      <div className="receipt__review">
+        <TrustpilotCta note="Zufrieden? Nach erfolgreicher Abmeldung freuen wir uns sehr über Ihre ehrliche Bewertung auf Trustpilot." />
+      </div>
 
       <button
         type="button"

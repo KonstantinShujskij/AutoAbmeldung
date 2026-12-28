@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { ABMELDEN_PATH } from '../../../shared/legal.js';
 import { Brand, Footer } from '../components/Chrome.jsx';
 import { Rosette } from '../components/Decor.jsx';
+import { TrustpilotCta } from '../components/TrustpilotCta.jsx';
 
 // Rückkehr-Seite nach dem Mollie-Checkout. Mollie leitet hierher bei JEDEM Ausgang
 // (bezahlt, abgebrochen, fehlgeschlagen) — die Wahrheit kommt per Webhook. Darum neutral.
@@ -76,6 +77,9 @@ export default function Danke() {
             Hat die Zahlung nicht geklappt? In Ihrer Bestätigungs-E-Mail finden Sie den Zahlungslink, um es erneut
             zu versuchen.
           </p>
+          <div className="thanks__review">
+            <TrustpilotCta note="Zufrieden mit uns? Wir freuen uns über Ihre ehrliche Bewertung auf Trustpilot." />
+          </div>
           <a className="btn-ghost" href="/">Zur Startseite</a>
         </section>
       </main>

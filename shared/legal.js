@@ -14,3 +14,8 @@ export const ABMELDEN_PATH = '/abmelden';
 export const RATGEBER_PATH = '/auto-online-abmelden';
 export const KOSTEN_PATH = '/kosten';
 export const FAQ_PATH = '/faq';
+
+// Trustpilot: ссылка на форму «написать отзыв» (по домену). Это ПРОСТО внешняя ссылка —
+// без виджет-скрипта, без куки/трекера, поэтому без согласия/DSGVO-проблем.
+// Если в кабинете Trustpilot («Поделитесь и представьте») точная ссылка иная — заменить здесь.
+export const TRUSTPILOT_REVIEW_URL = 'https://de.trustpilot.com/evaluate/abmeldung.autofahrerswelt.de';

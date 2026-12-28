@@ -2664,3 +2664,52 @@
   letter-spacing: 0.04em;
   color: var(--ink-3);
 }
+
+/* ───────── Trustpilot-CTA „Bewertung abgeben“ (Landing, Bestätigung, Danke) ───────── */
+.tp-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+.tp-cta__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper-hi, #fff);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 14.5px;
+  text-decoration: none;
+  transition: border-color var(--ease, 0.2s), box-shadow var(--ease, 0.2s), transform var(--ease, 0.2s);
+}
+.tp-cta__btn:hover {
+  border-color: #00b67a;
+  box-shadow: 0 2px 10px rgba(0, 182, 122, 0.18);
+  transform: translateY(-1px);
+}
+.tp-cta__star {
+  flex: none;
+}
+.tp-cta__note {
+  margin: 0;
+  max-width: 420px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+/* dezentere Variante für die Landing */
+.lp-review-cta {
+  margin: 8px auto 4px;
+  padding: 0 20px;
+}
+.receipt__review {
+  margin: 22px 0 10px;
+}
+.thanks__review {
+  margin: 4px 0 20px;
+}
